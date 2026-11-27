@@ -1,0 +1,633 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excel Chart Button Guide</title>
+<style>
+:root{color-scheme:light;--g:#0e6349;--gd:#103d30;--ink:#182d26;--faint:#52655c;--line:#d7e0d6;--paper:#fbfcf8;--hl:#ff6a00;--xl:#217346}
+*{box-sizing:border-box}body{margin:0;background:#eef2ec;color:var(--ink);font:15px/1.6 "PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+button,select{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 12px}button:hover{border-color:#548773}button:disabled{opacity:.4;cursor:default}
+button:focus-visible,select:focus-visible{outline:3px solid #c97d12;outline-offset:2px}
+header.top{background:var(--gd);color:#fff;border-bottom:4px solid #e1ad55}header.top .in{display:flex;align-items:center;gap:16px;padding:12px 20px;flex-wrap:wrap}
+header.top h1{margin:0;font-size:22px;font-weight:650}.brand{font:600 13px ui-monospace,Consolas,monospace;border:1px solid #719486;color:#d3e6d7;padding:4px 8px;border-radius:4px}
+header.top small{margin-left:auto;color:#cfe0d5;font-size:13px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;padding:16px 20px;max-width:1700px;margin:auto}
+@media(max-width:1100px){.app{grid-template-columns:1fr}}
+.stagebox{position:relative;width:100%;aspect-ratio:1200/700;background:#fff;border:1px solid #c5cfc7;border-radius:8px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.side{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;align-self:start;display:flex;flex-direction:column;gap:12px}
+.side label{font-size:13px;font-weight:700}.side select{width:100%;padding:6px 8px;border:1px solid #b9cabc;border-radius:5px;background:#fff}
+.chips{display:flex;gap:5px;flex-wrap:wrap}.chips button{font-size:13px;padding:4px 9px}.chips button[aria-current=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.kick{font:600 12px ui-monospace,Consolas,monospace;color:var(--g);letter-spacing:.04em}
+.side h2{margin:0;font-size:20px;line-height:1.35}.zh{margin:0;color:#3f5848;font-size:14px}.en1{margin:0 0 2px;font-size:14px}.sub{display:block;font-size:12.5px;color:#6a7a72;margin-top:2px}
+.now{background:#fff4e8;border:2px solid #ffb27a;border-radius:8px;padding:10px 12px}
+.now .n{font:700 12px ui-monospace,monospace;color:#b34700}.now p{margin:4px 0 6px}.path{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px}
+.path kbd{font:600 12px "Segoe UI",system-ui;background:#fff;border:1px solid #c9b6a4;border-bottom-width:2px;border-radius:4px;padding:1px 6px}.path i{color:#a06a3c;font-style:normal}
+ol.acts{margin:0;padding:0;list-style:none;counter-reset:a}ol.acts li{counter-increment:a;position:relative;padding:4px 6px 4px 30px;border-radius:6px;cursor:pointer;font-size:14px}
+ol.acts li:before{content:counter(a);position:absolute;left:4px;top:6px;width:20px;height:20px;border-radius:50%;background:#e3ebe3;display:grid;place-content:center;font:600 11px ui-monospace,monospace;color:#315e48}
+ol.acts li.on{background:#fff0e2}ol.acts li.on:before{background:var(--hl);color:#fff}ol.acts li.done{color:#6b7c73}ol.acts li.done:before{background:#9cc3ab;color:#fff}
+.check{padding:8px 12px;background:#eaf3e6;border-left:3px solid #5b8b5a;font-size:13px}.check b{display:block;color:#365b3b}
+details{font-size:13px;color:#50625a}details p{margin:6px 0}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap}.primary{background:var(--g);color:#fff;border-color:var(--g)}
+.auto[aria-pressed=true]{background:#ffe7d1;border-color:#ff9a4d}
+.hint{font-size:12px;color:var(--faint)}
+.bar{display:flex;gap:2px;height:5px}.bar i{flex:1;background:#d3ddd2;border-radius:2px}.bar i.d{background:#7fb394}.bar i.c{background:var(--hl)}
+/* overlay cards */
+.card{position:absolute;inset:0;background:rgba(16,40,30,.72);display:grid;place-items:center;z-index:50;backdrop-filter:blur(3px)}
+.card[hidden]{display:none}.card>div{background:#fcfdf8;border-radius:14px;padding:28px 34px;max-width:560px;text-align:center}
+.card h2{margin:4px 0 8px;font-size:26px}.card p{margin:6px 0;color:#3f5848}.card .btns{margin-top:18px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.card .big{font-size:18px;padding:10px 26px}
+.legendx{display:inline-block;width:14px;height:14px;border:3px solid var(--hl);border-radius:50%;vertical-align:-2px}
+dialog{border:1px solid var(--line);border-radius:12px;max-width:min(520px,92vw);padding:22px;background:#fcfdf8;color:var(--ink)}dialog::backdrop{background:rgba(21,39,30,.6)}
+/* ===== Excel mock ===== */
+#xl{position:absolute;left:0;top:0;width:1200px;height:700px;transform-origin:0 0;font:12px/1.3 "Segoe UI","Microsoft JhengHei",system-ui,sans-serif;color:#262626;background:#fff;user-select:none;display:flex;flex-direction:column;overflow:hidden}
+.tb{height:32px;background:var(--xl);color:#fff;display:flex;align-items:center;gap:12px;padding:0 10px;flex:none}
+.tb .q{display:flex;gap:8px;opacity:.9}.tb .fn{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tb .srch{background:rgba(255,255,255,.18);border-radius:4px;padding:3px 10px;width:230px;color:#e8f3ec}
+.tb .win{display:flex;gap:22px;font-size:13px;padding-right:6px}
+.tabs{height:30px;display:flex;align-items:flex-end;background:#f3f3f3;padding:0 6px;gap:2px;flex:none;border-bottom:1px solid #d4d4d4}
+.tabs span{padding:5px 11px 6px;font-size:12.5px;color:#333;border-radius:3px 3px 0 0;position:relative}
+.tabs span.file{background:var(--xl);color:#fff;margin-right:4px}
+.tabs span.on{background:#fff;color:var(--xl);font-weight:600;border:1px solid #d4d4d4;border-bottom:1px solid #fff;margin-bottom:-1px}
+.tabs span.on:after{content:"";position:absolute;left:10px;right:10px;bottom:1px;height:2px;background:var(--xl)}
+.tabs span.cx{color:#1a6b3e;font-weight:600}.tabs span.cx.on{color:#0f5a32}
+.tabs .right{margin-left:auto;display:flex;gap:6px;padding-bottom:4px}.tabs .right b{font-weight:400;border:1px solid #bbb;border-radius:4px;padding:2px 10px;background:#fff}
+.tabs .right b.sh{background:var(--xl);color:#fff;border-color:var(--xl)}
+.rib{height:100px;background:#fff;border-bottom:1px solid #d4d4d4;display:flex;padding:4px 4px 0;flex:none;overflow:hidden}
+.grp{display:flex;flex-direction:column;border-right:1px solid #e1e1e1;padding:0 5px;position:relative;flex:none}
+.grp .items{flex:1;display:flex;gap:2px;align-items:flex-start}
+.grp .gl{text-align:center;font-size:11px;color:#666;height:17px;line-height:17px;white-space:nowrap}
+.grp .launch{position:absolute;right:2px;bottom:3px;width:10px;height:10px;border-right:1px solid #888;border-bottom:1px solid #888}
+.L{display:flex;flex-direction:column;align-items:center;width:auto;min-width:46px;max-width:76px;padding:2px 3px;border-radius:3px;text-align:center;font-size:11.5px;line-height:1.15;height:76px}
+.L svg{width:32px;height:32px;margin:2px 0 3px;flex:none}
+.col{display:flex;flex-direction:column;gap:1px}
+.S{display:flex;align-items:center;gap:4px;padding:2px 4px;border-radius:3px;white-space:nowrap;font-size:11.5px;height:24px}
+.S svg{width:17px;height:17px;flex:none}
+.I{width:28px;height:24px;display:grid;place-items:center;border-radius:3px}.I svg{width:20px;height:20px}
+.gridb{display:grid;grid-template-columns:repeat(3,30px);gap:1px}
+.chk{display:flex;align-items:center;gap:5px;font-size:11.5px;height:24px;padding:0 4px;white-space:nowrap}
+.chk i{width:12px;height:12px;border:1px solid #777;border-radius:2px;display:grid;place-items:center;font-style:normal;font-size:10px;background:#fff}
+.chk i.y{background:var(--xl);border-color:var(--xl);color:#fff}
+.gal{display:flex;border:1px solid #d6d6d6;height:62px;margin-top:4px}.gal .th{width:44px;height:60px;border-right:1px solid #eee;display:grid;place-items:center}
+.gal .th svg{width:38px;height:30px}.gal .more{width:16px;display:flex;flex-direction:column;justify-content:space-around;align-items:center;font-size:8px;color:#555;background:#fafafa}
+.dd:after{content:" ▾";font-size:9px}
+.fbar{height:30px;display:flex;align-items:center;border-bottom:1px solid #d4d4d4;flex:none;gap:6px;padding:0 6px;background:#fff}
+.nbox{width:96px;height:22px;border:1px solid #c6c6c6;display:flex;align-items:center;padding:0 5px}
+.fxic{color:#777;letter-spacing:6px;font-style:italic;font-family:serif;font-size:14px}
+.fx{flex:1;height:22px;border:1px solid #c6c6c6;display:flex;align-items:center;padding:0 6px;font-family:Consolas,monospace;font-size:13px}
+.sheet{position:relative;flex:1;overflow:hidden;background:#fff}
+.cell{position:absolute;border-right:1px solid #e2e2e2;border-bottom:1px solid #e2e2e2;padding:0 4px;white-space:nowrap;overflow:hidden;line-height:19px;font-size:12px}
+.hdr{background:#f3f3f3;color:#555;text-align:center;border-color:#d4d4d4}
+.cell.th{background:#2c5746;color:#fff;font-weight:600}.cell.num{text-align:right}
+.cell.t1{font-weight:700;font-size:14px;overflow:visible;border-right:0}.cell.tot{font-weight:700;background:#f4f7f2}
+.cell.blue{background:#ddebf7}.cell.yel{background:#fff2cc}
+.sel{position:absolute;border:2px solid var(--xl);background:rgba(33,115,70,.08);pointer-events:none;z-index:3}
+.sel.ant{border-style:dashed}
+.handle{position:absolute;width:7px;height:7px;background:var(--xl);border:1px solid #fff;right:-4px;bottom:-4px}
+.zone{position:absolute;border:2px dashed #e1ad55;background:rgba(225,173,85,.08);z-index:2;color:#a06a00;font-size:11px;padding:2px 5px}
+.chart{position:absolute;background:#fff;border:1px solid #bfbfbf;z-index:4;display:flex;flex-direction:column;transition:left .5s,top .5s,width .5s,height .5s}
+.chart.on{border:1px solid #7a7a7a;box-shadow:0 0 0 1px #9aa}
+.chart.on .hd{position:absolute;width:7px;height:7px;border:1px solid #666;background:#fff;border-radius:50%}
+.chart .ctitle{text-align:center;font-size:14px;color:#444;padding:6px 4px 0;white-space:nowrap;overflow:hidden}
+.chart .plot{flex:1;display:flex;align-items:stretch;min-height:0;padding:2px 6px}
+.chart .yt,.chart .y2t{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;color:#555;text-align:center;width:16px}
+.chart .y2t{transform:none}
+.chart svg.gl{flex:1;width:100%;height:100%;min-width:0}
+.chart .lg{display:flex;gap:10px;justify-content:center;font-size:10px;color:#555;padding:2px 4px 5px;flex-wrap:wrap}
+.chart .lg span:before{content:"";display:inline-block;width:8px;height:8px;margin-right:3px;background:var(--c)}
+.chart .lgR{flex-direction:column;justify-content:center;padding:0 6px}
+.chart .dtab{margin:0 10px 6px;border:1px solid #ccc;height:30px;background:repeating-linear-gradient(#fff 0 9px,#ddd 9px 10px);font-size:9px;color:#777;padding-left:4px}
+.chart.cs{inset:10px!important;width:auto!important;height:auto!important}
+.stabs{height:26px;display:flex;align-items:stretch;background:#f3f3f3;border-top:1px solid #d4d4d4;flex:none;font-size:11.5px}
+.stabs .nav{width:46px;display:flex;justify-content:space-around;align-items:center;color:#888}
+.stabs span{padding:4px 10px;border-right:1px solid #ddd;white-space:nowrap}.stabs span.on{background:#fff;color:var(--xl);font-weight:600;border-bottom:2px solid var(--xl)}
+.stabs .plus{color:#666;padding:4px 10px}
+.status{height:22px;background:#f3f3f3;border-top:1px solid #e1e1e1;display:flex;align-items:center;padding:0 10px;font-size:11px;color:#555;flex:none;gap:20px}.status .z{margin-left:auto}
+.layer{position:absolute;inset:0;pointer-events:none;z-index:20}
+.menu{position:absolute;background:#fff;border:1px solid #c8c8c8;box-shadow:0 4px 14px rgba(0,0,0,.18);padding:4px 0;min-width:170px;font-size:12px;z-index:21}
+.menu .it{padding:4px 26px 4px 30px;white-space:nowrap;position:relative;display:flex;align-items:center;gap:8px}
+.menu .it svg{position:absolute;left:6px;width:17px;height:17px}
+.menu .it.sub:after{content:"▸";position:absolute;right:8px;color:#666}
+.menu .it.pk{background:#e6f2ea}
+.menu .sec{padding:4px 10px 2px;font-weight:600;color:#444;background:#f2f2f2;margin:2px 0}
+.menu .tiles{display:flex;flex-wrap:wrap;gap:3px;padding:3px 8px}
+.menu .tile{width:46px;height:40px;border:1px solid transparent;display:grid;place-items:center;border-radius:2px}.menu .tile svg{width:36px;height:28px}
+.menu .tile.pk{border-color:var(--xl);background:#e6f2ea}
+.menu .tip{position:absolute;background:#fff;border:1px solid #999;padding:3px 7px;font-size:11.5px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.2);z-index:30}
+.dlg{position:absolute;background:#fff;border:1px solid #8a8a8a;box-shadow:0 8px 28px rgba(0,0,0,.28);z-index:15;font-size:12px}
+.dlg .dt{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;border-bottom:1px solid #e4e4e4}
+.dlg .db{padding:10px 14px}.dlg .foot{display:flex;justify-content:flex-end;gap:8px;padding:10px 14px}
+.dlg .btn{border:1px solid #adadad;background:#e1e1e1;padding:3px 0;width:74px;text-align:center}.dlg .btn.def{border:2px solid #0078d7}
+.dlg .inp{border:1px solid #7a7a7a;height:22px;padding:2px 5px;font-family:Consolas,monospace;font-size:12px;background:#fff;white-space:nowrap;overflow:hidden}
+.dlg .lst{border:1px solid #adadad;overflow:hidden}.dlg .lst div{padding:2px 6px;white-space:nowrap}.dlg .lst .on{background:#cce4f7}
+.dlg .tabsd{display:flex;border-bottom:1px solid #ccc;margin-bottom:8px}.dlg .tabsd span{padding:4px 10px}.dlg .tabsd .on{border:1px solid #ccc;border-bottom:1px solid #fff;margin-bottom:-1px;background:#fff}
+.dlg .row{display:flex;align-items:center;gap:8px;margin:6px 0}
+.dlg .tiles{display:flex;gap:4px}.dlg .tile{width:50px;height:42px;border:1px solid #ddd;display:grid;place-items:center}.dlg .tile.on{border:2px solid #0078d7;background:#e5f1fb}.dlg .tile svg{width:40px;height:30px}
+.rad{display:inline-block;width:12px;height:12px;border:1px solid #555;border-radius:50%;vertical-align:-2px;margin-right:4px;background:#fff}.rad.y{background:radial-gradient(#222 0 3px,#fff 4px)}
+.cb{display:inline-block;width:12px;height:12px;border:1px solid #555;vertical-align:-2px;margin-right:5px;background:#fff;font-size:10px;line-height:11px;text-align:center}.cb.y{background:#0078d7;border-color:#0078d7;color:#fff}
+.pane{position:absolute;right:0;top:0;bottom:0;width:300px;background:#fff;border-left:1px solid #c8c8c8;box-shadow:-3px 0 10px rgba(0,0,0,.08);z-index:12;padding:10px 14px;font-size:12px}
+.pane h4{margin:0 0 8px;font-size:16px;font-weight:400;display:flex;justify-content:space-between}
+.pane .ta{border:1px solid #888;min-height:80px;padding:6px;font-size:12.5px;margin:8px 0}
+.pane .ln{margin:5px 0}.pane .sc{font-weight:700;margin:10px 0 4px;letter-spacing:.03em;font-size:11px;color:#444}
+.cursor{position:absolute;left:600px;top:400px;width:22px;height:30px;z-index:40;transition:left .6s cubic-bezier(.4,.1,.2,1),top .6s cubic-bezier(.4,.1,.2,1);pointer-events:none}
+.cursor.click:after{content:"";position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:rgba(255,106,0,.45);animation:clk .45s ease-out}
+@keyframes clk{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}
+.ring{position:absolute;border:3px solid var(--hl);border-radius:6px;z-index:39;pointer-events:none;transition:all .55s cubic-bezier(.4,.1,.2,1);box-shadow:0 0 0 4px rgba(255,106,0,.18);animation:pulse 1.1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(255,106,0,.05)}}
+.tag{position:absolute;background:var(--hl);color:#fff;font:600 13px "Segoe UI","Microsoft JhengHei",sans-serif;padding:3px 9px;border-radius:4px;white-space:nowrap;z-index:41;transition:all .55s cubic-bezier(.4,.1,.2,1);pointer-events:none}
+.noanim .cursor,.noanim .ring,.noanim .tag,.noanim .chart{transition:none!important}
+.caret:after{content:"|";animation:blink 1s steps(1) infinite;color:#000}@keyframes blink{50%{opacity:0}}
+</style></head><body>
+<header class="top"><div class="in"><span class="brand">MOS Excel 365</span><h1>Excel Chart Button Guide <span style="font-size:15px;font-weight:400;opacity:.8">圖表按鈕定位教學 · Windows</span></h1><small>Follow the orange circle 跟着橙圈　·　← → Step　·　R Replay　·　Space Auto-play</small></div></header>
+<div class="app">
+ <section><div class="stagebox" id="box"><div id="xl"></div>
+  <div class="card" id="start"><div><div class="kick">MOS EXCEL 365 · CHARTS</div><h2>Find the Buttons in Excel</h2><p style="color:#6a7a72;margin-top:-4px">找到 Excel 的按鈕</p>
+   <p>This is Excel for Windows. At every step, the <span class="legendx"></span> orange circle moves to the button you need and shows its name.</p>
+   <p class="sub">每一步，橙色圈會移到要按的位置並標出按鈕名稱。</p>
+   <p>Open the <b>Student</b> workbook, go to the sheet with the same name, and follow one step at a time.</p><p class="sub">打開 Student 活頁簿，切換到同名工作表，逐步跟做。</p>
+   <div class="btns"><button class="primary big" id="go">Start 開始</button></div></div></div>
+  <div class="card" id="fin" hidden><div><div class="kick" id="finK"></div><h2 id="finT"></h2><p id="finP"></p>
+   <div class="btns"><button id="finRecall" class="primary">Recall Quiz 閉卷回想</button><button id="finNext">Next Project 下一個 →</button><button id="finAgain">Watch Again 重看</button></div></div></div>
+ </div>
+ <p class="hint">A simplified model of Excel for Windows (English interface). If a button sits in a slightly different place on your computer, hover over it and use the tooltip name.<br>畫面為簡化模擬；如位置略有不同，請以按鈕名稱（滑鼠停留提示）為準。</p></section>
+ <aside class="side">
+  <div><label for="proj">Project 專案</label><select id="proj"></select></div>
+  <div class="chips" id="chips"></div>
+  <div><div class="kick" id="tk"></div><h2 id="tt"></h2><p class="en1" id="ten" lang="en"></p><p class="zh" id="tz"></p></div>
+  <div class="bar" id="bar"></div>
+  <div class="now"><div class="n" id="nn"></div><p id="nx"></p><div class="path" id="np"></div></div>
+  <ol class="acts" id="acts"></ol>
+  <div class="check"><b>Check in Excel 自我檢查</b><span id="ck"></span></div>
+  <div class="ctrl"><button id="prev">← Back 上一步</button><button id="rep">Replay 重播</button><button class="primary" id="next">Next 下一步 →</button><button class="auto" id="auto" aria-pressed="false">Auto-play 自動</button></div>
+  <button id="recall">Recall Quiz 閉卷回想</button>
+ </aside>
+</div>
+<dialog id="rdlg"><div class="kick" id="rk"></div><h2 id="rt" style="font-size:19px;margin:6px 0"></h2><p id="rq"></p><p class="check" id="ra" hidden></p><p class="sub" id="rz"></p>
+ <div class="ctrl" style="margin-top:14px"><button class="primary" id="rshow">Show Answer 看答案</button><button id="rclose">Close 返回</button></div></dialog>
+<script>
+const BK=[{"sheet": "P01_AirQuality", "a1": "Project 1 · Air Quality Index Report (Seattle, WA)", "start": [["Air Quality / 空氣品質", "Days / 天數", "Percent / 百分比"], ["Good", 284.0, ""], ["Moderate", 73.0, ""], ["Unhealthy for Sensitive Groups", 7.0, ""], ["Unhealthy", 1.0, ""], ["Total", 365.0, ""]], "grid": [["Air Quality / 空氣品質", "Days / 天數", "Percent / 百分比"], ["Good", 284.0, 0.7780821917808219], ["Moderate", 73.0, 0.2], ["Unhealthy for Sensitive Groups", 7.0, 0.019178082191780823], ["Unhealthy", 1.0, 0.0027397260273972603], ["Total", 365.0, 1.0]], "name": "空氣品質的天數比例", "q": "哪一類空氣品質佔全年最多天？", "rq": "若把 Total 也選入，Good 的扇區會怎樣改變？", "ra": "Total 等於所有類別的總和。加入後分母變成 730 天，Good 從約 78% 縮至約 39%。", "T": [{"h": "Task 1.1 · Absolute Ref (%) · Formula / 公式題", "en": "In cells C5:C8, enter a formula that divides each Days value by the Total in B9 (lock B9 with $). In C9, enter =SUM(C5:C8). Format C5:C9 as Percentage with 1 decimal place.", "zh": "在 C5:C8 用絕對參照（$B$9）計算百分比，C9 加總；格式設為百分比一位小數。", "ck": "C5 shows 77.8%, C6 shows 20.0%, and C9 shows 100.0%.", "title": "鎖定全年天數"}, {"h": "Task 1.2 · 2-D Pie Chart · Operation / 操作題", "en": "Create a 2-D Pie chart that plots Air Quality (A5:A8) and Days (B5:B8). Do NOT include the Total row. Position the chart to occupy cells A12:F28.", "zh": "插入 2-D Pie（平面圓形圖），選取 A5:B8（不含 Total 列），置於 A12:F28。", "ck": "The pie chart has 4 slices (Good, Moderate, Unhealthy for Sensitive Groups, Unhealthy) and sits inside A12:F28.", "title": "用四個類別建立圓形圖"}, {"h": "Task 1.3 · Title & Legend · Operation / 操作題", "en": "Change the chart title to \"Air Quality Index Report\" and position the legend at the Bottom of the chart.", "zh": "將圖表標題改為 Air Quality Index Report，圖例（Legend）移至下方（Bottom）。", "ck": "Title reads Air Quality Index Report; legend appears horizontally below the pie.", "title": "加上標題與圖例"}, {"h": "Task 1.4 · Data Labels & Alt Text · Operation / 操作題", "en": "Add Data Labels showing Percentage (%) only (hide Values). Add the Alt Text description \"Seattle Air Quality Pie Chart\" to the chart.", "zh": "新增資料標籤（Data Labels）僅顯示百分比（Percentage），並加入替代文字（Alt Text）。", "ck": "Each slice displays % (78%, 20%, 2%, 0%); Right-click › View Alt Text shows Seattle Air Quality Pie Chart.", "title": "只顯示百分比標籤"}]}, {"sheet": "P02_NurserySales", "a1": "Project 2 · GreenLeaf Nursery Category Sales", "start": [["Category", "Sales"], ["Trees", 2159.24], ["Tools", 1949.22], ["Bulbs", 1595.09], ["Pest control", 1422.13], ["Soils/sand", 1361.4], ["Flowers", 1188.25], ["Shrubs/hedges", 1164.9], ["Herbs", 709.05], ["Roses", 639.86], ["Berry bushes", 376.5], ["Total", 12565.64]], "grid": [["Category", "Sales"], ["Trees", 2159.24], ["Tools", 1949.22], ["Bulbs", 1595.09], ["Pest control", 1422.13], ["Soils/sand", 1361.4], ["Flowers", 1188.25], ["Shrubs/hedges", 1164.9], ["Herbs", 709.05], ["Roses", 639.86], ["Berry bushes", 376.5], ["Total", 12565.64]], "name": "苗圃類別銷售額", "q": "如何比較十個商品類別的銷售額？", "rq": "若把第 15 列一併畫入圖，哪一條直條會最高？為甚麼？", "ra": "Total 會成為最高的一條，因為它已加總十個類別。選 A4:B14 即可比較各類別。", "T": [{"h": "Task 2.1 · Clustered Column · Operation / 操作題", "en": "Create a 2-D Clustered Column chart comparing Category and Sales for cells A4:B14 (do NOT include the Total row). Place the chart in A17:F33.", "zh": "建立 2-D Clustered Column（平面群組直條圖），範圍 A4:B14（不含 Total 列），放在 A17:F33。", "ck": "10 vertical columns appear from Trees down to Berry bushes; no Total bar.", "title": "建立十個類別的直條圖"}, {"h": "Task 2.2 · Title & Axis Title · Operation / 操作題", "en": "Set the chart title to \"Nursery Category Sales\" and add the Primary Vertical Axis Title \"Sales ($)\".", "zh": "圖表標題改為 Nursery Category Sales，並新增主垂直座標軸標題（Primary Vertical Axis Title）：Sales ($)。", "ck": "Left axis shows Sales ($); top title shows Nursery Category Sales.", "title": "標明銷售額的單位"}, {"h": "Task 2.3 · Chart Style & Alt Text · Operation / 操作題", "en": "Apply Chart Style 7 to the chart, and add the Alt Text description \"Nursery Sales Column Chart\".", "zh": "套用圖表樣式（Chart Style 7），並加入替代文字（Alt Text）：Nursery Sales Column Chart。", "ck": "Chart Design › Chart Styles highlights Style 7; Alt Text box shows Nursery Sales Column Chart.", "title": "套用樣式並補上描述"}]}, {"sheet": "P03_FallSales", "a1": "Project 3 · Fall Nursery Sales Comparison", "start": [["Category / 類別", "October", "November", "December"], ["Berry bushes", 376.5, 338.85, 406.62], ["Bulbs", 1595.09, 1435.58, 1722.7], ["Fertilizers", 321.65, 289.49, 347.38], ["Flowers", 1188.25, 1069.42, 1283.31], ["Herbs", 709.05, 638.14, 765.77], ["Pest control", 1422.13, 1279.92, 1535.9], ["Roses", 639.86, 575.87, 691.05], ["Soils/sand", 1361.4, 1225.26, 1470.31], ["Tools", 1949.22, 1754.3, 2105.16], ["Trees", 2159.24, 1943.32, 2331.98], ["Total", 11722.39, 10550.15, 12660.18]], "grid": [["Category / 類別", "October", "November", "December"], ["Berry bushes", 376.5, 338.85, 406.62], ["Bulbs", 1595.09, 1435.58, 1722.7], ["Fertilizers", 321.65, 289.49, 347.38], ["Flowers", 888.25, 799.43, 959.31], ["Herbs", 709.05, 638.14, 765.77], ["Pest control", 1422.13, 1279.92, 1535.9], ["Roses", 639.86, 575.87, 691.05], ["Soils/sand", 1361.4, 1225.26, 1470.31], ["Tools", 1949.22, 1754.3, 2105.16], ["Trees", 2159.24, 1943.32, 2331.98], ["Total", 11422.39, 10280.16, 12336.18]], "name": "秋季銷售比較", "q": "更正十月銷售額後，如何比較每個類別的十月和十一月？", "rq": "切換列／欄後，應在哪裏讀到植物類別？圖例又應列出甚麼？", "ra": "植物類別在橫軸，October 和 November 在圖例。同一類別內的兩條柱可以直接比較。", "T": [{"h": "Task 3.1 · Update Source Data · Operation / 操作題", "en": "Change the October sales amount for Flowers (yellow cell B8) from 1,188.25 to 888.25, and verify that November, December, and the chart update automatically.", "zh": "將黃色格 B8（Flowers 十月銷售額）改為 888.25，並確認公式與圖表同步更新。", "ck": "B8 = $888.25, C8 = $799.43, and the Flowers bar drops automatically.", "title": "更正 Flowers 的銷售額"}, {"h": "Task 3.2 · Switch Row/Column · Operation / 操作題", "en": "Select the chart below and Switch Row/Column so that the plant categories appear along the horizontal axis.", "zh": "選取下方圖表，點擊切換列／欄（Switch Row/Column），讓植物類別顯示於橫軸。", "ck": "Horizontal axis shows Berry bushes … Trees instead of a single 'October' group.", "title": "把植物類別放到橫軸"}, {"h": "Task 3.3 · Expand Data Range · Operation / 操作題", "en": "Expand the data range plotted by the chart to include November (A4:C14) so October and November sales are compared side by side. Do NOT include December or Total.", "zh": "擴展圖表資料範圍至包含 November（A4:C14），以並列比較 10 月與 11 月（不含 12 月及 Total）。", "ck": "Each category shows two bars (October and November).", "title": "加入十一月數列"}, {"h": "Task 3.4 · Title & Legend Top · Operation / 操作題", "en": "Change the chart title to \"Oct vs Nov Sales\" and position the legend at the Top of the chart.", "zh": "圖表標題改為 Oct vs Nov Sales，圖例（Legend）移至上方（Top）。", "ck": "Legend shows October and November right beneath the chart title.", "title": "設定雙月比較標題"}]}, {"sheet": "P04_ChartConvert", "a1": "Project 4 · Store Department Revenue", "start": [["Department", "Revenue"], ["Electronics", 148500.0], ["Home Appliances", 112400.0], ["Outdoor & Garden", 94200.0], ["Apparel", 86300.0], ["Sports & Fitness", 74800.0], ["Toys & Games", 52100.0], ["Stationery", 41900.0], ["Pet Supplies", 32600.0], ["Total", 642800.0]], "grid": [["Department", "Revenue"], ["Electronics", 148500.0], ["Home Appliances", 112400.0], ["Outdoor & Garden", 94200.0], ["Apparel", 86300.0], ["Sports & Fitness", 74800.0], ["Toys & Games", 52100.0], ["Stationery", 41900.0], ["Pet Supplies", 32600.0], ["Total", 642800.0]], "name": "轉換部門收入圖表", "q": "怎樣把現有圓形圖移到獨立的圖表工作表？", "rq": "把圖表移到新分頁前，應在哪個階段核對 A15:F33？", "ra": "先在原工作表調整並核對 A15:F33，再用 Move Chart → New sheet 移動。獨立圖表分頁沒有儲存格網格。", "T": [{"h": "Task 4.1 · Change Chart Type · Operation / 操作題", "en": "Change the existing pie chart below to a 3-D Clustered Column chart.", "zh": "將下方的圓形圖變更為 3-D Clustered Column（立體群組直條圖）。", "ck": "The pie becomes 8 vertical 3-D columns.", "title": "將現有圓形圖轉為 3-D"}, {"h": "Task 4.2 · Quick Layout & Style · Operation / 操作題", "en": "Apply Quick Layout 1 and Chart Style 7 to the chart, and set the chart title to \"Department Revenue\".", "zh": "套用快速版面配置（Quick Layout 1）及圖表樣式（Chart Style 7），標題改為 Department Revenue。", "ck": "Layout 1 shows title + legend on right; Style 7 is active.", "title": "套用版面配置與樣式"}, {"h": "Task 4.3 · Resize & Position · Operation / 操作題", "en": "Before moving the chart, practice resizing it so it occupies cells A15:F33 cleanly (do not cover the table or task box).", "zh": "在移動圖表前，先調整大小與位置，使其覆蓋 A15:F33。", "ck": "Top-left corner aligns with A15 and bottom-right aligns with F33.", "title": "先練習調整圖表位置"}, {"h": "Task 4.4 · Move to Chart Sheet · Operation / 操作題", "en": "Move the chart to a new Chart Sheet named \"Dept Sales Chart\".", "zh": "將圖表移動至新的圖表工作表（Chart Sheet），命名為 Dept Sales Chart。", "ck": "A dedicated tab named \"Dept Sales Chart\" appears containing the full-page 3-D chart.", "title": "移至獨立圖表工作表"}]}, {"sheet": "P05_TempTrend", "a1": "Project 5 · Macau Monthly Temperature & Sunshine", "start": [["Month / 月份", "Avg High (°C)", "Avg Low (°C)", "Sunshine (hrs)"], ["Jan", 18.2, 12.5, 132.0], ["Feb", 18.8, 13.6, 102.0], ["Mar", 21.4, 16.4, 96.0], ["Apr", 25.1, 20.2, 118.0], ["May", 28.6, 23.7, 152.0], ["Jun", 30.8, 25.9, 170.0], ["Jul", 32.1, 26.6, 224.0], ["Aug", 31.9, 26.4, 206.0], ["Sep", 30.6, 25.1, 184.0], ["Oct", 28.1, 22.3, 196.0], ["Nov", 24.2, 18.1, 168.0], ["Dec", 19.9, 13.8, 155.0]], "grid": [["Month / 月份", "Avg High (°C)", "Avg Low (°C)", "Sunshine (hrs)"], ["Jan", 18.2, 12.5, 132.0], ["Feb", 18.8, 13.6, 102.0], ["Mar", 21.4, 16.4, 96.0], ["Apr", 25.1, 20.2, 118.0], ["May", 28.6, 23.7, 152.0], ["Jun", 30.8, 25.9, 170.0], ["Jul", 32.1, 26.6, 224.0], ["Aug", 31.9, 26.4, 206.0], ["Sep", 30.6, 25.1, 184.0], ["Oct", 28.1, 22.3, 196.0], ["Nov", 24.2, 18.1, 168.0], ["Dec", 19.9, 13.8, 155.0]], "name": "澳門每月氣溫", "q": "如何同時看出氣溫的季節變化與整體趨勢？", "rq": "想看每月平均最高溫的整體方向，加入趨勢線前要先選哪一條線？", "ra": "先選 Avg High (°C) 數列，再加入 Linear Trendline；Avg Low (°C) 保留其每月觀測線。", "T": [{"h": "Task 5.1 · Line with Markers · Operation / 操作題", "en": "Create a Line with Markers chart showing Avg High (°C) and Avg Low (°C) from Jan to Dec (A4:C16). Do NOT include Sunshine (hrs). Place the chart in A18:F34.", "zh": "插入含有資料標記的折線圖（Line with Markers），範圍 A4:C16（不含 Sunshine），置於 A18:F34。", "ck": "Two lines with circular markers run from Jan to Dec.", "title": "畫出兩條氣溫折線"}, {"h": "Task 5.2 · Title & Axis Title · Operation / 操作題", "en": "Change the chart title to \"Macau Monthly Temperature\" and add the Primary Vertical Axis Title \"Temperature (°C)\".", "zh": "圖表標題改為 Macau Monthly Temperature，垂直座標軸標題改為 Temperature (°C)。", "ck": "Top title and left vertical axis title both match exact spelling.", "title": "標出氣溫單位"}, {"h": "Task 5.3 · Linear Trendline · Operation / 操作題", "en": "Add a Linear Trendline to the Avg High (°C) data series.", "zh": "為 Avg High (°C) 數列加入線性趨勢線（Linear Trendline）。", "ck": "A straight dotted trendline appears across the Avg High (°C) series.", "title": "為最高溫加入線性趨勢線"}, {"h": "Task 5.4 · Legend & Alt Text · Operation / 操作題", "en": "Ensure the legend is at the Bottom, and add the Alt Text description \"Macau Temperature Trend\".", "zh": "確認圖例位於下方（Bottom），並加入替代文字（Alt Text）：Macau Temperature Trend。", "ck": "Legend is at the bottom; Alt Text shows Macau Temperature Trend.", "title": "安排圖例及替代文字"}]}, {"sheet": "P06_QuarterlyBar", "a1": "Project 6 · Regional Quarterly Revenue", "start": [["Region / 區域", "Q1", "Q2", "Q3", "Q4", "Total / 合計"], ["Macau Peninsula", 42500.0, 46800.0, 51200.0, 58400.0, ""], ["Taipa", 36200.0, 39500.0, 44100.0, 49800.0, ""], ["Cotai", 54000.0, 61200.0, 68500.0, 79300.0, ""], ["Coloane", 18400.0, 21100.0, 23600.0, 26900.0, ""], ["Grand Total", 151100.0, 168600.0, 187400.0, 214400.0, ""]], "grid": [["Region / 區域", "Q1", "Q2", "Q3", "Q4", "Total / 合計"], ["Macau Peninsula", 42500.0, 46800.0, 51200.0, 58400.0, 198900.0], ["Taipa", 36200.0, 39500.0, 44100.0, 49800.0, 169600.0], ["Cotai", 54000.0, 61200.0, 68500.0, 79300.0, 263000.0], ["Coloane", 18400.0, 21100.0, 23600.0, 26900.0, 90000.0], ["Grand Total", 151100.0, 168600.0, 187400.0, 214400.0, 721500.0]], "name": "各區全年收入", "q": "只選地區名稱與全年合計，怎樣畫出橫條圖？", "rq": "Region 與 Total 中間隔着四季的數據，怎樣只畫四個地區？", "ra": "先選 A4:A8，按住 Ctrl（Mac 用 ⌘）加選 F4:F8，再插入群組橫條圖；第 9 列的 Grand Total 留在範圍外。", "T": [{"h": "Task 6.1 · SUM Formula · Formula / 公式題", "en": "In blue cells F5:F8, enter a SUM formula to calculate each region's annual Total. In F9, calculate =SUM(F5:F8).", "zh": "在藍色格 F5:F8 用 SUM 計算各區年度總額，F9 計算總計。", "ck": "F5 shows $198,900; F7 (Cotai) shows $263,000; F9 shows $721,500.", "title": "計算各區全年總額"}, {"h": "Task 6.2 · Non-Adjacent Bar Chart · Operation / 操作題", "en": "Using non-adjacent ranges A4:A8 (Region) and F4:F8 (Total), create a 2-D Clustered Bar chart. Do NOT include Grand Total. Place it in A12:F28.", "zh": "按住 Ctrl（Mac 按 Cmd）選取不相鄰範圍 A4:A8 與 F4:F8，建立 2-D Clustered Bar（平面群組橫條圖），放在 A12:F28。", "ck": "4 horizontal bars appear for Macau Peninsula, Taipa, Cotai, and Coloane.", "title": "選兩個不相鄰的範圍"}, {"h": "Task 6.3 · Title & Hide Legend · Operation / 操作題", "en": "Change the chart title to \"Annual Revenue by Region\" and remove the chart legend (Legend: None).", "zh": "標題改為 Annual Revenue by Region，並隱藏圖例（Legend: None）。", "ck": "Title reads Annual Revenue by Region and no legend box is shown.", "title": "命名並關閉圖例"}, {"h": "Task 6.4 · Data Labels & Style 3 · Operation / 操作題", "en": "Add Data Labels positioned at Outside End showing the exact values, and apply Chart Style 3.", "zh": "加入外部終點（Outside End）數值資料標籤，並套用 Chart Style 3。", "ck": "Each horizontal bar displays its dollar value at the right tip; Style 3 is applied.", "title": "在橫條末端顯示金額"}]}, {"sheet": "P07_ExpenseMix", "a1": "Project 7 · Campus Event Budget Breakdown", "start": [["Event / 活動", "Venue", "Catering", "Equipment", "Promotion"], ["Sports Day", 4200.0, 3100.0, 2600.0, 1100.0], ["Science Fair", 2800.0, 1900.0, 4800.0, 1500.0], ["Music Night", 5500.0, 2400.0, 3900.0, 2200.0], ["Open Day", 3600.0, 4200.0, 2100.0, 2800.0], ["Total", 16100.0, 11600.0, 13400.0, 7600.0]], "grid": [["Event / 活動", "Venue", "Catering", "Equipment", "Promotion"], ["Sports Day", 4200.0, 3100.0, 2600.0, 1100.0], ["Science Fair", 2800.0, 1900.0, 4800.0, 1500.0], ["Music Night", 5500.0, 2400.0, 3900.0, 2200.0], ["Open Day", 3600.0, 4200.0, 2100.0, 2800.0], ["Total", 16100.0, 11600.0, 13400.0, 7600.0]], "name": "校園活動預算", "q": "如何用一條柱同時看出活動總預算和費用組成？", "rq": "若要比較哪個活動花費最多，為何本題使用一般堆疊直條圖？", "ra": "一般堆疊圖保留金額刻度，每柱總高度就是總預算。Music Night 的四項合計為 14,000。", "T": [{"h": "Task 7.1 · Stacked Column · Operation / 操作題", "en": "Change the existing chart below from Clustered Column to Stacked Column so each event's total budget is shown as one stacked bar.", "zh": "將下方圖表由群組直條圖改為 Stacked Column（堆疊直條圖）。", "ck": "4 stacked columns appear (Music Night is tallest at $14,000).", "title": "按活動堆疊四類費用"}, {"h": "Task 7.2 · Data Table · Operation / 操作題", "en": "Add a Data Table with legend keys below the chart, and turn off the separate Legend so it does not duplicate the keys.", "zh": "新增含圖例項標記的資料表（Data Table with legend keys），並關閉獨立圖例。", "ck": "A grid of numbers with colored keys sits under the horizontal axis; no separate legend.", "title": "加上含圖例符號的資料表"}, {"h": "Task 7.3 · Title & Color Palette · Operation / 操作題", "en": "Change the chart title to \"Event Budget Breakdown\" and apply Colorful Palette 2 (Chart Design › Change Colors).", "zh": "標題改為 Event Budget Breakdown，並套用彩色調色盤 2（Colorful Palette 2）。", "ck": "Title reads Event Budget Breakdown; chart uses Colorful Palette 2 colors.", "title": "指定標題及調色盤"}]}, {"sheet": "P08_ComboAxis", "a1": "Project 8 · Coffee Shop Revenue vs Profit Margin", "start": [["Month / 月份", "Revenue ($)", "Cost ($)", "Profit Margin"], ["Jan", 48000.0, 31200.0, ""], ["Feb", 44500.0, 29815.0, ""], ["Mar", 53200.0, 33516.0, ""], ["Apr", 58900.0, 35929.0, ""], ["May", 64100.0, 37819.0, ""], ["Jun", 71500.0, 40755.0, ""]], "grid": [["Month / 月份", "Revenue ($)", "Cost ($)", "Profit Margin"], ["Jan", 48000.0, 31200.0, 0.35], ["Feb", 44500.0, 29815.0, 0.33], ["Mar", 53200.0, 33516.0, 0.37], ["Apr", 58900.0, 35929.0, 0.39], ["May", 64100.0, 37819.0, 0.41], ["Jun", 71500.0, 40755.0, 0.43]], "name": "營業額與毛利率", "q": "金額與百分比如何放在同一張圖上比較？", "rq": "如果毛利率折線緊貼底部，先檢查哪一個設定？", "ra": "檢查 Profit Margin 是否使用右側副座標軸。左軸用金額，右軸用百分比，各自有清楚的刻度。", "T": [{"h": "Task 8.1 · Margin Formula · Formula / 公式題", "en": "In blue cells D5:D10, enter a formula to calculate Profit Margin: (Revenue - Cost) / Revenue. Format as Percentage with 1 decimal place.", "zh": "在藍色格 D5:D10 輸入毛利率公式 =(B5-C5)/B5，設為百分比一位小數。", "ck": "Jan shows 35.0% and Jun shows 43.0%.", "title": "計算每月毛利率"}, {"h": "Task 8.2 · Combo + Secondary Axis · Operation / 操作題", "en": "Create a Combo chart plotting Month (A4:A10), Revenue ($) (B4:B10) as Clustered Column, and Profit Margin (D4:D10) as Line on the Secondary Axis. Place in A13:F30.", "zh": "建立組合圖（Combo Chart）：Revenue ($) 用群組直條圖，Profit Margin 用折線圖並勾選副座標軸（Secondary Axis），置於 A13:F30。", "ck": "Columns use the left $ axis; the line clearly rises across the chart using the right % axis.", "title": "把毛利率折線放在副軸"}, {"h": "Task 8.3 · Dual Axis Titles · Operation / 操作題", "en": "Set the chart title to \"Revenue vs Profit Margin\". Add Primary Vertical Axis Title \"Revenue ($)\" and Secondary Vertical Axis Title \"Margin (%)\".", "zh": "標題改為 Revenue vs Profit Margin；左垂直軸標題為 Revenue ($)，右副垂直軸標題為 Margin (%)。", "ck": "Both left and right vertical axes have clearly labeled titles.", "title": "分別標明左右軸"}, {"h": "Task 8.4 · Alt Text · Operation / 操作題", "en": "Add the Alt Text description \"Coffee Shop Revenue and Margin Combo Chart\" to the chart.", "zh": "為組合圖加入替代文字（Alt Text）：Coffee Shop Revenue and Margin Combo Chart。", "ck": "Right-click chart › View Alt Text displays the exact text.", "title": "為組合圖加上描述"}]}, {"sheet": "P09_Sparklines", "a1": "Project 9 · Student Quiz Progress & Class Average", "start": [["Student", "Quiz 1", "Quiz 2", "Quiz 3", "Quiz 4", "Trend", "Average"], ["第 5 列", 76.0, 82.0, 85.0, 91.0, "", ""], ["第 6 列", 88.0, 84.0, 90.0, 92.0, "", ""], ["第 7 列", 65.0, 71.0, 78.0, 84.0, "", ""], ["第 8 列", 92.0, 95.0, 89.0, 96.0, "", ""], ["第 9 列", 70.0, 68.0, 74.0, 79.0, "", ""], ["第 10 列", 81.0, 86.0, 80.0, 88.0, "", ""], ["第 11 列", 62.0, 69.0, 73.0, 76.0, "", ""], ["第 12 列", 79.0, 83.0, 87.0, 85.0, "", ""], ["第 13 列", 85.0, 88.0, 91.0, 94.0, "", ""], ["第 14 列", 74.0, 72.0, 77.0, 81.0, "", ""]], "grid": [["Student", "Quiz 1", "Quiz 2", "Quiz 3", "Quiz 4", "Trend", "Average"], ["第 5 列", 76.0, 82.0, 85.0, 91.0, "", 83.5], ["第 6 列", 88.0, 84.0, 90.0, 92.0, "", 88.5], ["第 7 列", 65.0, 71.0, 78.0, 84.0, "", 74.5], ["第 8 列", 92.0, 95.0, 89.0, 96.0, "", 93.0], ["第 9 列", 70.0, 68.0, 74.0, 79.0, "", 72.8], ["第 10 列", 81.0, 86.0, 80.0, 88.0, "", 83.8], ["第 11 列", 62.0, 69.0, 73.0, 76.0, "", 70.0], ["第 12 列", 79.0, 83.0, 87.0, 85.0, "", 83.5], ["第 13 列", 85.0, 88.0, 91.0, 94.0, "", 89.5], ["第 14 列", 74.0, 72.0, 77.0, 81.0, "", 76.0]], "name": "小測成績與走勢圖", "q": "如何在同一列看到四次小測的變化和平均分？", "rq": "若 G5 和 F5 都使用 B5:E5，兩格分別告訴你甚麼？", "ra": "G5 算出四次分數的平均 83.5；F5 按測驗先後顯示變化，高低點標記分別對應 91 和 76。", "T": [{"h": "Task 9.1 · AVERAGE Formula · Formula / 公式題", "en": "In the Average column (G5:G14), enter a formula using AVERAGE to compute each student's mean score across Quiz 1 to Quiz 4 (1 decimal place).", "zh": "在 G5:G14 用 AVERAGE 計算每位學生四次小測的平均分（一位小數）。", "ck": "G5 (Chan Ka Hou) shows 83.5; G8 (Cheong Ka I) shows 93.0.", "title": "計算每列四次小測平均"}, {"h": "Task 9.2 · Sparklines (High/Low) · Operation / 操作題", "en": "In the Trend column (F5:F14), insert Line Sparklines comparing Quiz 1 to Quiz 4 (B5:E14), and enable both High Point and Low Point markers.", "zh": "在 Trend 欄（F5:F14）插入折線走勢圖（Line Sparklines，資料範圍 B5:E14），並勾選最高點（High Point）與最低點（Low Point）。", "ck": "Each cell F5:F14 displays a mini line with colored dots on the highest and lowest scores.", "title": "插入每列的迷你折線"}, {"h": "Task 9.3 · Change Chart Data Source · Operation / 操作題", "en": "Update the existing chart below so it plots Student (A4:A14) and Average (G4:G14) instead of Quiz 1. Set the title to \"Student Average Scores\" and add Outside End Data Labels.", "zh": "更新下方圖表的資料來源為 Student（A4:A14）與 Average（G4:G14），標題改為 Student Average Scores，並加入外部終點資料標籤。", "ck": "Chart shows 10 columns matching column G (highest bar: Cheong Ka I 93.0).", "title": "把原圖數列改為平均分"}]}, {"sheet": "P10_SalesReview", "a1": "Project 10 · Annual Product Line Share (MOS Capstone)", "start": [["Product Line / 產品線", "Q1", "Q2", "Q3", "Q4"], ["Laptops", 125000.0, 134000.0, 142000.0, 168000.0], ["Tablets", 68000.0, 74000.0, 79000.0, 95000.0], ["Phones", 152000.0, 161000.0, 175000.0, 210000.0], ["Audio", 44000.0, 48000.0, 52000.0, 66000.0], ["Wearables", 36000.0, 41000.0, 49000.0, 62000.0], ["Accessories", 29000.0, 32000.0, 35000.0, 47000.0], ["Total", 454000.0, 490000.0, 532000.0, 648000.0]], "grid": [["Product Line / 產品線", "Q1", "Q2", "Q3", "Q4"], ["Laptops", 125000.0, 134000.0, 142000.0, 168000.0], ["Tablets", 68000.0, 74000.0, 79000.0, 95000.0], ["Phones", 152000.0, 161000.0, 175000.0, 210000.0], ["Audio", 44000.0, 48000.0, 52000.0, 66000.0], ["Wearables", 36000.0, 41000.0, 49000.0, 62000.0], ["Accessories", 29000.0, 32000.0, 35000.0, 47000.0], ["Total", 454000.0, 490000.0, 532000.0, 648000.0]], "name": "季度產品佔比", "q": "各季總額不同，如何公平比較六條產品線所佔的比例？", "rq": "如果四條柱都達到 100%，可以由柱高判斷哪一季總銷售額最高嗎？", "ra": "只看柱高無法判斷總額。柱內每個色段顯示該產品線在該季的相對佔比；總銷售額要回到原始資料查看。", "T": [{"h": "Task 10.1 · Expand & Switch · Operation / 操作題", "en": "Expand the existing chart's data range to include Q4 (A4:E10, excluding Total), then Switch Row/Column so quarters Q1–Q4 appear on the horizontal axis.", "zh": "將圖表範圍擴展至包含 Q4（A4:E10，不含 Total），再點擊切換列／欄（Switch Row/Column），使 Q1–Q4 顯示在橫軸。", "ck": "Horizontal axis displays Q1, Q2, Q3, Q4; legend lists the 6 product lines.", "title": "加入 Q4，再切換方向"}, {"h": "Task 10.2 · 100% Stacked Column · Operation / 操作題", "en": "Change the chart type to 100% Stacked Column, move the legend to the Right, and set the chart title to \"Quarterly Product Share\".", "zh": "變更圖表類型為 100% Stacked Column（100% 堆疊直條圖），圖例移至右方（Right），標題改為 Quarterly Product Share。", "ck": "All 4 quarter columns reach 100% height; legend is on the right.", "title": "將每一季換算為 100%"}, {"h": "Task 10.3 · Style 8, Resize & Alt Text · Operation / 操作題", "en": "Apply Chart Style 8, resize/position the chart to occupy A13:F30, and add the Alt Text description \"Quarterly Product Share 100% Stacked Chart\".", "zh": "套用 Chart Style 8，調整圖表至 A13:F30，並加入替代文字（Alt Text）。", "ck": "Style 8 is active, chart fits A13:F30, and Alt Text matches exactly.", "title": "完成樣式、位置及描述"}]}];
+const PJ=[
+ {z:'A12:F28',has:0,g0:'pie',t0:'Chart Title',pct:[2]},
+ {z:'A17:F33',has:0,g0:'col',t0:'Chart Title'},
+ {z:'A17:G34',has:1,g0:'colmulti',t0:'October Sales'},
+ {z:'A15:F29',has:1,g0:'pie',t0:'Revenue'},
+ {z:'A18:F34',has:0,g0:'line',t0:'Chart Title'},
+ {z:'A12:F28',has:0,g0:'bar',t0:'Chart Title'},
+ {z:'A12:G30',has:1,g0:'colmulti',t0:'Campus Event Costs'},
+ {z:'A13:F30',has:0,g0:'combo',t0:'Chart Title',pct:[3]},
+ {z:'A16:H33',has:1,g0:'col',t0:'Quiz 1 Scores'},
+ {z:'A13:F28',has:1,g0:'colmulti',t0:'Product Sales (Q1–Q3)'}];
+const LEG=(k)=>({tab:'cd',b:'ace',m:[['ace','Legend'],['legend',k]],x:`Chart Design → Add Chart Element → Legend → ${k}.`,z:`圖例移至 ${k}。`});
+const ALT=(t)=>[{tab:'fmt',b:'alt',x:'With the chart selected, click Format tab → Accessibility group → Alt Text. (Or right-click the chart border → View Alt Text...)',z:'選取圖表 → Format 分頁 → Alt Text（亦可右鍵 → View Alt Text...）。'},{p:'alt',o:{desc:t},h:['desc'],x:`In the Alt Text pane on the right, type: ${t}`,z:'在右側 Alt Text 窗格輸入描述文字。'}];
+const STY=(n)=>({tab:'cd',b:'stylesMore',m:[['styles','Style '+n]],x:`Chart Design → click the "More" arrow at the bottom-right of the Chart Styles gallery → hover over the thumbnails until the tooltip shows Style ${n}, then click it.`,z:`展開樣式庫，停留看提示，選 Style ${n}。`});
+const CT=(t)=>({ct:t,x:`Click the chart title, select the old text, type ${t}, then click outside the chart.`,z:'點圖表標題，改為指定文字。'});
+const FMT=(cat,dec,rng)=>[{s:rng,rc:'cell',pick:'Format Cells...',x:`Select ${rng}, right-click inside the selection → Format Cells... (shortcut: Ctrl + 1).`,z:`選取 ${rng} → 右鍵 → Format Cells...（Ctrl + 1）。`},{d:'cells',o:{cat,dec},h:['tab-Number','cat-'+cat,'dec','ok'],x:`Number tab → Category: ${cat} → Decimal places: ${dec} → OK.`,z:`Category 選 ${cat}，小數位數 ${dec}。`}];
+const CCT=(sub,g)=>[{tab:'cd',b:'cct',x:'Chart Design → Type group → Change Chart Type.',z:'變更圖表類型。'},{d:'chart',o:{title:'Change Chart Type',cat:'Column',sub},h:['cat-Column','sub-'+sub,'ok'],g,x:`All Charts → choose Column on the left → choose ${sub} at the top (hover to see the name) → OK.`,z:`左邊選 Column，上方選 ${sub}。`}];
+const A=[
+[ // P01
+ [{f:'=B5/$B$9',cell:'C5',x:'Click C5, type the formula, press Enter. The $ signs lock the total in B9.',z:'點 C5 輸入公式；$ 鎖定分母 B9。'},{fill:'C5:C8',x:'Click C5 again. Drag the small square at the bottom-right corner (fill handle) down to C8.',z:'拖曳填滿控點至 C8。'},{f:'=SUM(C5:C8)',cell:'C9',x:'Click C9, type the SUM formula, press Enter.',z:'C9 輸入加總公式。'},...FMT('Percentage',1,'C5:C9')],
+ [{s:'A5:B8',x:'Drag from A5 to B8 (Good to Unhealthy). Do NOT include row 9 (Total).',z:'拖選 A5:B8，不選 Total。'},{tab:'insert',b:'pie',m:[['pie','Pie']],mk:1,x:'Insert tab → Charts group → Insert Pie or Doughnut Chart (round icon) → 2-D Pie → the first one, "Pie".',z:'插入 → 圓形圖 → 2-D Pie。'},{mv:'A12:F28',x:'Drag the chart border so the top-left corner sits on A12, then drag the bottom-right handle to F28. Hold Alt while dragging to snap to the cells.',z:'移動並調整圖表至 A12:F28（按住 Alt 可貼齊格線）。'}],
+ [CT('Air Quality Index Report'),LEG('Bottom')],
+ [{tab:'cd',b:'ace',m:[['ace','Data Labels'],['dlpie','More Data Label Options...']],x:'Chart Design → Add Chart Element → Data Labels → More Data Label Options...',z:'開啟資料標籤的更多選項。'},{p:'labels',o:{Value:0,Percentage:1},h:['chk-Percentage','chk-Value'],x:'In the Format Data Labels pane → Label Options: check Percentage, uncheck Value.',z:'勾選 Percentage，取消 Value。'},{rc:'chart',pick:'View Alt Text...',x:'Right-click the chart border (empty area) → View Alt Text... (older versions: Edit Alt Text...).',z:'圖表外框按右鍵 → View Alt Text...'},{p:'alt',o:{desc:'Seattle Air Quality Pie Chart'},h:['desc'],x:'In the Alt Text pane, type: Seattle Air Quality Pie Chart',z:'輸入替代文字。'}]
+],[ // P02
+ [{s:'A4:B14',x:'Drag from A4 to B14 (include the headers, NOT row 15 Total).',z:'拖選 A4:B14，含欄名、不含 Total。'},{tab:'insert',b:'colbar',m:[['colbar','Clustered Column']],mk:1,x:'Insert → Charts → Insert Column or Bar Chart → 2-D Column → Clustered Column (first one).',z:'插入 → 群組直條圖。'},{mv:'A17:F33',x:'Drag the chart border to A17, then drag the bottom-right handle to F33.',z:'移動並調整圖表至 A17:F33。'}],
+ [CT('Nursery Category Sales'),{tab:'cd',b:'ace',m:[['ace','Axis Titles'],['axt','Primary Vertical']],x:'Chart Design → Add Chart Element → Axis Titles → Primary Vertical.',z:'新增主垂直座標軸標題。'},{ax:'Sales ($)',x:'"Axis Title" appears on the left. Click it and change it to Sales ($).',z:'左邊軸標題改為 Sales ($)。'}],
+ [STY(7),...ALT('Nursery Sales Column Chart')]
+],[ // P03
+ [{f:'888.25',cell:'B8',x:'Click the yellow cell B8, type 888.25, press Enter.',z:'黃色格 B8 改為 888.25。'},{s:'C8:D8',x:'Check that C8 and D8 update automatically. The Flowers bar in the chart also drops.',z:'確認 C8、D8 及圖表自動更新。'}],
+ [{ch:1,x:'Click the border of the chart below. Two new tabs appear on the ribbon: Chart Design and Format.',z:'點圖表外框，出現 Chart Design / Format 分頁。'},{tab:'cd',b:'srw',g:'col',x:'Chart Design → Data group → Switch Row/Column.',z:'切換列／欄。'}],
+ [{tab:'cd',b:'sd',x:'Chart Design → Data group → Select Data.',z:'選取資料。'},{d:'seldata',o:{range:'=P03_FallSales!$A$4:$C$14',ser:['October','November'],cat:['Berry bushes','Bulbs','Fertilizers','Flowers','Herbs','…']},h:['range','ok'],g:'col2',x:'In the Chart data range box, drag across A4:C14 on the sheet (or type it) → OK.',z:'資料範圍改為 A4:C14。'},{tab:'cd',b:'srw',x:'If the plant categories move to the legend, click Switch Row/Column again so they return to the horizontal axis.',z:'若類別跑到圖例，再切換一次。'}],
+ [CT('Oct vs Nov Sales'),LEG('Top')]
+],[ // P04
+ [{ch:1,x:'Click the border of the existing pie chart.',z:'點圓形圖外框。'},...CCT('3-D Clustered Column','col3d')],
+ [{tab:'cd',b:'ql',m:[['ql','Layout 1']],x:'Chart Design → Chart Layouts group → Quick Layout → Layout 1 (first one).',z:'快速版面配置 → Layout 1。'},STY(7),CT('Department Revenue')],
+ [{mv:'A15:F33',x:'Drag the border so the top-left corner sits on A15; drag the bottom-right handle to F33. Do not cover the table or the task box.',z:'調整圖表至 A15:F33，勿遮蓋資料表。'}],
+ [{tab:'cd',b:'mc',x:'Chart Design → Location group → Move Chart (far right).',z:'移動圖表。'},{d:'move',o:{name:'Dept Sales Chart'},h:['new','name','ok'],x:'Choose New sheet, change the name to Dept Sales Chart → OK.',z:'選 New sheet，命名 Dept Sales Chart。'},{sheet:'Dept Sales Chart',x:'A new tab named Dept Sales Chart appears at the bottom, showing the chart on a full page.',z:'下方出現新圖表工作表。'}]
+],[ // P05
+ [{s:'A4:C16',x:'Drag from A4 to C16 (Month, Avg High, Avg Low). Do NOT include column D (Sunshine).',z:'拖選 A4:C16，不含 Sunshine。'},{tab:'insert',b:'line',m:[['line','Line with Markers']],mk:1,x:'Insert → Charts → Insert Line or Area Chart → 2-D Line → Line with Markers (row 1, 4th icon).',z:'插入含資料標記的折線圖。'},{mv:'A18:F34',x:'Drag the chart to A18, then drag the bottom-right handle to F34.',z:'移動並調整圖表至 A18:F34。'}],
+ [CT('Macau Monthly Temperature'),{tab:'cd',b:'ace',m:[['ace','Axis Titles'],['axt','Primary Vertical']],x:'Chart Design → Add Chart Element → Axis Titles → Primary Vertical.',z:'新增主垂直座標軸標題。'},{ax:'Temperature (°C)',x:'Click the "Axis Title" on the left and change it to Temperature (°C).',z:'左邊軸標題改為 Temperature (°C)。'}],
+ [{ser:'Avg High (°C)',x:'Click once on the Avg High (°C) line. Small boxes appear on every point of that line, which means the series is selected.',z:'點 Avg High 折線，整條線被選取。'},{tab:'cd',b:'ace',m:[['ace','Trendline'],['trend','Linear']],x:'Chart Design → Add Chart Element → Trendline → Linear.',z:'加入線性趨勢線。'}],
+ [LEG('Bottom'),...ALT('Macau Temperature Trend')]
+],[ // P06
+ [{f:'=SUM(B5:E5)',cell:'F5',x:'Click the blue cell F5, type =SUM(B5:E5), press Enter.',z:'F5 輸入 SUM 公式。'},{fill:'F5:F8',x:'Drag the fill handle of F5 down to F8.',z:'拖曳填滿控點至 F8。'},{f:'=SUM(F5:F8)',cell:'F9',x:'Click F9, type =SUM(F5:F8), press Enter.',z:'F9 計算總計。'}],
+ [{s:'A4:A8',x:'First drag across A4:A8 (Region).',z:'先拖選 A4:A8。'},{s:'A4:A8,F4:F8',ctrl:1,x:'Hold down Ctrl, then drag across F4:F8 (Total). Both ranges are now selected.',z:'按住 Ctrl 再拖選 F4:F8（不相鄰範圍）。'},{tab:'insert',b:'colbar',m:[['colbar','Clustered Bar']],mk:1,x:'Insert → Charts → Insert Column or Bar Chart → 2-D Bar → Clustered Bar.',z:'插入群組橫條圖。'},{mv:'A12:F28',x:'Drag the chart to A12, then drag the bottom-right handle to F28.',z:'移動並調整圖表至 A12:F28。'}],
+ [CT('Annual Revenue by Region'),LEG('None')],
+ [STY(3),{tab:'cd',b:'ace',m:[['ace','Data Labels'],['dl','Outside End']],x:'Chart Design → Add Chart Element → Data Labels → Outside End. (Apply the style first, so the style does not remove the labels.)',z:'加入外部終點資料標籤（先套樣式再加標籤）。'}]
+],[ // P07
+ [{ch:1,x:'Click the border of the existing chart below.',z:'點現有圖表外框。'},...CCT('Stacked Column','stack')],
+ [{tab:'cd',b:'ace',m:[['ace','Data Table'],['dt','With Legend Keys']],x:'Chart Design → Add Chart Element → Data Table → With Legend Keys.',z:'加入含圖例符號的資料表。'},LEG('None')],
+ [CT('Event Budget Breakdown'),{tab:'cd',b:'cc',m:[['cc','Colorful Palette 2']],x:'Chart Design → Chart Styles group → Change Colors → Colorful → Colorful Palette 2 (second row).',z:'變更色彩 → Colorful Palette 2。'}]
+],[ // P08
+ [{f:'=(B5-C5)/B5',cell:'D5',x:'Click the blue cell D5, type =(B5-C5)/B5, press Enter.',z:'D5 輸入毛利率公式。'},{fill:'D5:D10',x:'Drag the fill handle of D5 down to D10.',z:'拖曳填滿控點至 D10。'},...FMT('Percentage',1,'D5:D10')],
+ [{s:'A4:B10',x:'First drag across A4:B10 (Month and Revenue).',z:'先拖選 A4:B10。'},{s:'A4:B10,D4:D10',ctrl:1,x:'Hold down Ctrl, then drag across D4:D10 (Profit Margin).',z:'按住 Ctrl 再拖選 D4:D10。'},{tab:'insert',b:'combo',m:[['combo','Create Custom Combo Chart...']],x:'Insert → Charts → Insert Combo Chart → Create Custom Combo Chart...',z:'插入自訂組合圖。'},{d:'chart',o:{title:'Insert Chart',cat:'Combo',sub:'Custom Combination',cmb:[['Revenue ($)','Clustered Column',0],['Profit Margin','Line',1]]},h:['cmb-1','sec-1','ok'],mk:1,x:'In the table: keep Revenue ($) as Clustered Column; change Profit Margin to Line and check Secondary Axis → OK.',z:'Profit Margin 改為折線，勾選副座標軸。'},{mv:'A13:F30',x:'Drag the chart to A13, then drag the bottom-right handle to F30.',z:'移動並調整圖表至 A13:F30。'}],
+ [CT('Revenue vs Profit Margin'),{tab:'cd',b:'ace',m:[['ace','Axis Titles'],['axt2','Primary Vertical']],x:'Chart Design → Add Chart Element → Axis Titles → Primary Vertical.',z:'新增左側主垂直軸標題。'},{ax:'Revenue ($)',x:'Click the left axis title and type Revenue ($).',z:'左軸標題輸入 Revenue ($)。'},{tab:'cd',b:'ace',m:[['ace','Axis Titles'],['axt2','Secondary Vertical']],x:'Open the same menu again and choose Secondary Vertical.',z:'再新增右側副垂直軸標題。'},{ax2:'Margin (%)',x:'Click the right axis title and type Margin (%).',z:'右軸標題輸入 Margin (%)。'}],
+ [{rc:'chart',pick:'View Alt Text...',x:'Right-click the chart border → View Alt Text...',z:'圖表外框按右鍵 → View Alt Text...'},{p:'alt',o:{desc:'Coffee Shop Revenue and Margin Combo Chart'},h:['desc'],x:'Type the description: Coffee Shop Revenue and Margin Combo Chart',z:'輸入替代文字。'}]
+],[ // P09
+ [{f:'=AVERAGE(B5:E5)',cell:'G5',x:'Click G5, type =AVERAGE(B5:E5), press Enter.',z:'G5 輸入 AVERAGE 公式。'},{fill:'G5:G14',x:'Drag the fill handle of G5 down to G14.',z:'拖曳填滿控點至 G14。'},...FMT('Number',1,'G5:G14')],
+ [{s:'F5:F14',x:'First select the Trend column F5:F14 (where the sparklines will go).',z:'先選取 F5:F14（走勢圖位置）。'},{tab:'insert',b:'spLine',x:'Insert tab → Sparklines group → Line.',z:'插入折線走勢圖。'},{d:'spark',o:{data:'B5:E14',loc:'$F$5:$F$14'},h:['data','loc','ok'],spark:1,x:'Data Range: type or drag B5:E14. Check that Location Range is $F$5:$F$14 → OK.',z:'資料範圍 B5:E14，位置 F5:F14。'},{tab:'spark',b:'hp',x:'The Sparkline tab appears → Show group → check High Point.',z:'勾選最高點。'},{tab:'spark',b:'lp',x:'In the same group, check Low Point.',z:'勾選最低點。'}],
+ [{ch:1,x:'Click the border of the existing chart below.',z:'點現有圖表外框。'},{tab:'cd',b:'sd',x:'Chart Design → Select Data.',z:'選取資料。'},{d:'seldata',o:{range:'=P09_Sparklines!$A$4:$A$14,P09_Sparklines!$G$4:$G$14',ser:['Average'],cat:['Row 5','Row 6','Row 7','…']},h:['range','ok'],x:'Clear the Chart data range box. Drag A4:A14, hold Ctrl, then drag G4:G14 → OK.',z:'資料範圍改為 A4:A14 + G4:G14（按住 Ctrl）。'},CT('Student Average Scores'),{tab:'cd',b:'ace',m:[['ace','Data Labels'],['dl','Outside End']],x:'Chart Design → Add Chart Element → Data Labels → Outside End.',z:'加入外部終點資料標籤。'}]
+],[ // P10
+ [{ch:1,x:'Click the border of the existing chart below.',z:'點現有圖表外框。'},{tab:'cd',b:'sd',x:'Chart Design → Select Data.',z:'選取資料。'},{d:'seldata',o:{range:'=P10_SalesReview!$A$4:$E$10',ser:['Q1','Q2','Q3','Q4'],cat:['…']},h:['range','ok'],x:'Change Chart data range to A4:E10 (adds Q4, excludes Total) → OK.',z:'範圍改為 A4:E10（加入 Q4）。'},{tab:'cd',b:'srw',x:'Chart Design → Switch Row/Column, so Q1–Q4 appear on the horizontal axis.',z:'切換列／欄，令季度在橫軸。'}],
+ [...CCT('100% Stacked Column','stack100'),LEG('Right'),CT('Quarterly Product Share')],
+ [STY(8),{mv:'A13:F30',x:'Drag the chart border and the bottom-right handle so the chart covers A13:F30.',z:'調整圖表至 A13:F30。'},...ALT('Quarterly Product Share 100% Stacked Chart')]
+]];
+const REC=[
+ ['Which air quality level covers most days of the year?','If you also select the Total row, what happens to the Good slice?','Total equals the sum of all categories. The denominator becomes 730 days, so Good shrinks from about 78% to about 39%.'],
+ ['How can you compare sales across ten product categories?','If row 15 were also plotted, which column would be tallest, and why?','Total would be tallest because it already adds up all ten categories. Select A4:B14 to compare the categories only.'],
+ ['After correcting October sales, how do you compare October and November for each category?','After Switch Row/Column, where should the plant categories appear, and what should the legend list?','Categories are on the horizontal axis; October and November are in the legend, so the two bars in each category can be compared directly.'],
+ ['How do you move an existing chart onto its own chart sheet?','Before moving the chart to a new sheet, at which stage should you check A15:F33?','Resize and check A15:F33 on the original sheet first, then use Move Chart → New sheet. A chart sheet has no cell grid.'],
+ ['How can you see both the seasonal change and the overall trend of temperature?','To see the overall direction of Avg High, which line must you select before adding a trendline?','Select the Avg High (°C) series first, then add a Linear Trendline; Avg Low (°C) keeps only its monthly line.'],
+ ['How do you draw a bar chart using only region names and annual totals?','Four quarter columns sit between Region and Total. How do you plot only the four regions?','Select A4:A8, hold Ctrl and add F4:F8, then insert a Clustered Bar chart. Leave the Grand Total row out.'],
+ ['How can one column show both an event\'s total budget and its cost breakdown?','To compare which event costs most, why does this task use a normal Stacked Column?','A normal stacked chart keeps the dollar scale, so each column\'s height is the total budget. Music Night totals 14,000.'],
+ ['How can dollars and percentages be compared on one chart?','If the profit margin line lies flat at the bottom, which setting should you check first?','Check that Profit Margin uses the Secondary Axis on the right. The left axis shows dollars and the right axis shows percent, each with its own scale.'],
+ ['How can each row show the change across four quizzes and the average?','If G5 and F5 both use B5:E5, what does each cell tell you?','G5 gives the average of the four scores (83.5); F5 shows the change in test order, with high/low markers at 91 and 76.'],
+ ['Each quarter has a different total. How can you fairly compare the share of six product lines?','If all four columns reach 100%, can you tell which quarter had the highest total sales from the column height?','No. Each colored segment shows the product line\'s share within that quarter. Check the source data for the total sales.']];
+/* ---------- icons ---------- */
+const C1='#2b7cd3',C2='#e97132',C3='#21a366',C4='#ffc000',GR='#7a7a7a';
+const r=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+const IC={
+col:r(5,14,5,14,C1)+r(13,8,5,20,C2)+r(21,4,5,24,C3)+r(3,28,26,1.5,GR),
+bar:r(4,5,16,5,C1)+r(4,13,22,5,C2)+r(4,21,12,5,C3)+r(3,3,1.5,26,GR),
+line:`<polyline points="3,24 11,14 18,19 29,6" fill="none" stroke="${C1}" stroke-width="2.5"/><polyline points="3,27 11,22 18,25 29,15" fill="none" stroke="${C2}" stroke-width="2.5"/>`,
+pie:`<circle cx="16" cy="16" r="12" fill="${C1}"/><path d="M16 16V4a12 12 0 0 1 11.4 15.7z" fill="${C2}"/><path d="M16 16l11.4 3.7A12 12 0 0 1 20 27.3z" fill="${C4}"/>`,
+combo:r(5,14,5,14,C1)+r(13,10,5,18,C1)+r(21,16,5,12,C1)+`<polyline points="4,12 15,6 28,9" fill="none" stroke="${C2}" stroke-width="2.5"/>`,
+scatter:`<g fill="${C1}"><circle cx="8" cy="22" r="2.5"/><circle cx="14" cy="15" r="2.5"/><circle cx="20" cy="18" r="2.5"/><circle cx="26" cy="8" r="2.5"/></g>`+r(3,28,26,1.5,GR),
+hier:r(3,5,14,22,C1)+r(18,5,11,10,C2)+r(18,16,11,11,C3),
+stat:r(6,10,7,12,C1)+r(19,6,7,14,C2)+r(9,4,1.5,22,GR)+r(22,2,1.5,22,GR),
+water:r(4,8,5,20,C1)+r(10,8,5,6,C3)+r(16,14,5,5,C2)+r(22,10,5,18,C1),
+map:`<circle cx="16" cy="16" r="12" fill="#cfe3f7" stroke="${C1}" stroke-width="2"/><path d="M8 12c4-2 6 2 9 0s5 3 7 2M7 20c5 1 8-2 13 1" stroke="${C3}" stroke-width="2" fill="none"/>`,
+pivot:r(3,3,12,12,'#d9d9d9')+r(5,22,4,7,C1)+r(11,17,4,12,C2)+r(17,20,4,9,C3)+r(23,12,4,17,C1),
+rec:r(4,18,5,10,C1)+r(11,12,5,16,C2)+r(18,15,5,13,C3)+`<path d="M24 3l1.8 3.7 4 .6-3 2.8.8 4-3.6-2-3.6 2 .7-4-2.9-2.8 4-.6z" fill="${C4}"/>`,
+spline:`<polyline points="3,22 10,12 16,18 22,8 29,14" fill="none" stroke="${C1}" stroke-width="2.5"/>`+r(2,5,28,22,'none'),
+scol:r(5,16,4,10,C1)+r(11,10,4,16,C1)+r(17,18,4,8,C1)+r(23,6,4,20,C1),
+win:r(5,8,4,8,C1)+r(11,8,4,8,C1)+r(17,16,4,8,C2)+r(23,8,4,8,C1),
+paste:r(7,5,18,23,'#c8a26b')+r(10,3,12,5,GR)+r(13,11,14,17,'#fff')+r(13,11,14,17,'none'),
+table:r(4,6,24,20,'#fff')+`<path d="M4 6h24v20H4zM4 12h24M4 19h24M12 6v20M20 6v20" stroke="${C3}" fill="none" stroke-width="1.5"/>`,
+ace:r(4,16,5,12,C1)+r(11,10,5,18,C2)+`<path d="M24 4v12M18 10h12" stroke="${C3}" stroke-width="3"/>`,
+ql:r(4,4,11,11,C1)+r(17,4,11,11,'#bcd7f2')+r(4,17,11,11,'#bcd7f2')+r(17,17,11,11,C2),
+cc:`<circle cx="11" cy="12" r="6" fill="${C1}"/><circle cx="21" cy="12" r="6" fill="${C2}"/><circle cx="16" cy="21" r="6" fill="${C3}"/>`,
+srw:`<path d="M6 10h18l-4-4M26 22H8l4 4" stroke="${C1}" stroke-width="2.5" fill="none"/>`+r(4,13,24,6,'#d9e7f5'),
+sd:r(3,4,14,14,'#fff')+`<path d="M3 4h14v14H3zM3 9h14M3 13h14M8 4v14" stroke="${C3}" fill="none"/>`+r(17,20,4,9,C1)+r(23,14,4,15,C2),
+cct:r(4,16,5,12,C1)+r(11,10,5,18,C2)+`<path d="M21 6a7 7 0 1 1-1 9" stroke="${C3}" stroke-width="2.5" fill="none"/><path d="M18 15l2 2 2-3" stroke="${C3}" stroke-width="2" fill="none"/>`,
+mc:r(3,8,18,16,'#e5eef8')+r(6,15,3,7,C1)+r(11,12,3,10,C2)+`<path d="M20 22l8-8M22 13h7v7" stroke="${C3}" stroke-width="2.5" fill="none"/>`,
+alt:`<path d="M4 6h24v15H14l-6 6v-6H4z" fill="#e3eefb" stroke="${C1}" stroke-width="1.8"/><path d="M9 11h14M9 16h9" stroke="${C1}" stroke-width="1.8"/>`,
+doc:r(7,4,18,24,'#eee')+`<path d="M10 10h12M10 15h12M10 20h8" stroke="#999"/>`,
+sum:`<text x="16" y="25" font-size="24" text-anchor="middle" fill="#444" font-family="serif">Σ</text>`,
+pct:`<text x="16" y="23" font-size="18" text-anchor="middle" fill="#444" font-weight="700">%</text>`,
+cut:`<path d="M10 4l10 16M22 4L12 20" stroke="#555" stroke-width="2"/><circle cx="10" cy="24" r="4" fill="none" stroke="#555" stroke-width="2"/><circle cx="22" cy="24" r="4" fill="none" stroke="#555" stroke-width="2"/>`,
+copy:r(5,5,14,17,'#ddd')+r(11,10,14,17,'#bbb'),
+brush:r(8,4,16,8,C4)+r(14,12,4,16,'#a0522d'),
+cond:r(4,4,24,6,C2)+r(4,13,16,6,C4)+r(4,22,9,6,C3),
+fat:r(4,5,24,22,'#fff')+`<path d="M4 5h24v22H4zM4 11h24M4 17h24M4 22h24" stroke="${C1}" fill="none"/>`+r(4,5,24,6,C1),
+cst:r(4,6,11,9,C3)+r(17,6,11,9,C4)+r(4,17,11,9,C2)+r(17,17,11,9,'#d9d9d9'),
+ins:r(6,6,20,20,'#fff')+`<path d="M6 6h20v20H6zM6 16h20" stroke="#777" fill="none"/>`+r(13,10,6,2,C3),
+};
+const svg=(n,vb='0 0 32 32')=>`<svg viewBox="${vb}">${IC[n]||IC.doc}</svg>`;
+/* chart thumbnails for galleries */
+function th(name){
+ const n=name.toLowerCase();let k='col';
+ if(n.includes('pie')&&!n.includes('bar of'))k='pie';else if(n.includes('doughnut'))k='pie';else if(n.includes('bar'))k='bar';
+ else if(n.includes('line')&&!n.includes('column'))k='line';else if(n.includes('area')&&!n.includes('column'))k='line';
+ else if(n.includes('combo')||n.includes('column - line')||n.includes('custom')||n.includes('area - '))k='combo';
+ if(n.startsWith('layout'))k='ql';if(n.startsWith('style'))k='col';if(n.includes('palette'))k='cc';
+ let extra='';if(n.includes('3-d'))extra=`<path d="M3 28l5-4h22" stroke="#999" fill="none"/>`;
+ if(n.includes('stacked')&&k==='col')return `<svg viewBox="0 0 32 32">${r(5,16,6,12,C1)+r(5,10,6,6,C2)+r(14,12,6,16,C1)+r(14,6,6,6,C2)+r(23,18,6,10,C1)+r(23,13,6,5,C2)+(n.includes('100')?r(4,4,26,1,GR):'')+extra}</svg>`;
+ if(n.includes('markers'))return `<svg viewBox="0 0 32 32">${IC.line}<g fill="${C1}"><circle cx="11" cy="14" r="2.2"/><circle cx="18" cy="19" r="2.2"/><circle cx="29" cy="6" r="2.2"/></g></svg>`;
+ if(n.startsWith('style')){const s=+name.split(' ')[1];return `<svg viewBox="0 0 32 32">${s%2?'':r(0,0,32,32,s>6?'#404040':'#eef3fa')}${r(5,14,5,14,C1)+r(13,8,5,20,C1)+r(21,4,5,24,C1)}</svg>`}
+ if(n.includes('palette')){const p=['#2b7cd3,#e97132,#21a366','#156082,#e97132,#196b24','#4ea72e,#0f9ed5,#a02b93','#e97132,#196b24,#0f9ed5'][(+name.slice(-1)||1)-1]||'#666,#999,#ccc';const c=p.split(',');return `<svg viewBox="0 0 32 32">${r(2,10,9,12,c[0])+r(11,10,9,12,c[1])+r(20,10,9,12,c[2])}</svg>`}
+ return `<svg viewBox="0 0 32 32">${IC[k]||IC.col}${extra}</svg>`;
+}
+/* ---------- ribbon ---------- */
+const TABS=[['home','Home'],['insert','Insert'],['page','Page Layout'],['formulas','Formulas'],['data','Data'],['review','Review'],['view','View'],['help','Help']];
+const CX={chart:[['cd','Chart Design'],['fmt','Format']],spark:[['spark','Sparkline']]};
+const TN={home:'Home',insert:'Insert',cd:'Chart Design',fmt:'Format',spark:'Sparkline'};
+const Lb=(id,l,ic,tip)=>({t:'L',id,l,ic,tip});const Sb=(id,l,ic,tip)=>({t:'S',id,l,ic,tip});const Ib=(id,ic,tip)=>({t:'I',id,ic,tip});
+const RB={
+home:[['Clipboard',[Lb('paste','Paste ▾','paste'),{t:'C',c:[Sb('cut','Cut','cut'),Sb('copy','Copy','copy'),Sb('fp','Format Painter','brush')]}]],
+ ['Font',[{t:'C',c:[{t:'R',c:[{t:'S',id:'font',l:'Calibri ▾',w:96},{t:'S',id:'fsz',l:'11 ▾'}]},{t:'R',c:[{t:'S',l:'<b>B</b>'},{t:'S',l:'<i>I</i>'},{t:'S',l:'<u>U</u>'},{t:'S',l:'▦ ▾'},{t:'S',l:'<span style="border-bottom:3px solid #ff0">A</span> ▾'},{t:'S',l:'<span style="border-bottom:3px solid red">A</span> ▾'}]}]}],1],
+ ['Alignment',[{t:'C',c:[{t:'R',c:[{t:'S',l:'≡'},{t:'S',l:'≡'},{t:'S',l:'≡'},{t:'S',l:'ab↵ Wrap Text'}]},{t:'R',c:[{t:'S',l:'☰'},{t:'S',l:'☰'},{t:'S',l:'☰'},{t:'S',l:'⇔ Merge & Center ▾'}]}]}],1],
+ ['Number',[{t:'C',c:[{t:'S',id:'numfmt',l:'General ▾',w:110},{t:'R',c:[{t:'S',l:'$ ▾'},{t:'S',id:'pct',l:'%',tip:'Percent Style'},{t:'S',l:','},{t:'S',id:'incdec',l:'←.0',tip:'Increase Decimal'},{t:'S',l:'.00→',tip:'Decrease Decimal'}]}]}],1],
+ ['Styles',[Lb('cf','Conditional Formatting ▾','cond'),Lb('fat','Format as Table ▾','fat'),Lb('cst','Cell Styles ▾','cst')]],
+ ['Cells',[Lb('ins','Insert ▾','ins'),Lb('del','Delete ▾','ins'),Lb('fmtc','Format ▾','ins')]],
+ ['Editing',[{t:'C',c:[Sb('autosum','AutoSum ▾','sum'),Sb('fill','Fill ▾','doc'),Sb('clr','Clear ▾','doc')]},Lb('sort','Sort & Filter ▾','doc'),Lb('find','Find & Select ▾','doc')]]],
+insert:[['Tables',[Lb('pt','PivotTable','pivot'),Lb('rpt','Recommended PivotTables','pivot'),Lb('tbl','Table','table')]],
+ ['Illustrations',[Lb('ill','Illustrations ▾','doc')]],
+ ['Charts',[Lb('rec','Recommended Charts','rec'),{t:'G',c:[Ib('colbar','col','Insert Column or Bar Chart'),Ib('hier','hier','Insert Hierarchy Chart'),Ib('water','water','Insert Waterfall, Funnel, Stock, Surface or Radar Chart'),Ib('line','line','Insert Line or Area Chart'),Ib('stat','stat','Insert Statistic Chart'),Ib('combo','combo','Insert Combo Chart'),Ib('pie','pie','Insert Pie or Doughnut Chart'),Ib('scatter','scatter','Insert Scatter (X, Y) or Bubble Chart')]},Lb('maps','Maps ▾','map'),Lb('pc','PivotChart ▾','pivot')],1],
+ ['Tours',[Lb('3dm','3D Map ▾','map')]],
+ ['Sparklines',[Lb('spLine','Line','spline'),Lb('spCol','Column','scol'),Lb('spWin','Win/ Loss','win')]],
+ ['Filters',[Lb('slc','Slicer','doc'),Lb('tl','Timeline','doc')]],
+ ['Links',[Lb('lnk','Link ▾','doc')]],['Comments',[Lb('cmt','Comment','alt')]],['Text',[Lb('txt','Text ▾','doc')]],['Symbols',[Lb('sym','Symbols ▾','doc')]]],
+cd:[['Chart Layouts',[Lb('ace','Add Chart Element ▾','ace'),Lb('ql','Quick Layout ▾','ql')]],
+ ['Chart Styles',[Lb('cc','Change Colors ▾','cc'),{t:'Y'}]],
+ ['Data',[Lb('srw','Switch Row/ Column','srw'),Lb('sd','Select Data','sd')]],
+ ['Type',[Lb('cct','Change Chart Type','cct')]],
+ ['Location',[Lb('mc','Move Chart','mc')]]],
+fmt:[['Current Selection',[{t:'C',c:[{t:'S',l:'Chart Area ▾',w:120},Sb('fsel','Format Selection','doc'),Sb('rms','Reset to Match Style','doc')]}]],
+ ['Insert Shapes',[{t:'C',c:[{t:'S',l:'▭ ○ △ ⟶ ▾'},{t:'S',l:'Change Shape ▾'}]}]],
+ ['Shape Styles',[{t:'C',c:[{t:'R',c:[{t:'S',l:'<span style="display:inline-block;width:110px;height:20px;background:linear-gradient(90deg,#fff 0 33%,#dce9f7 33% 66%,#2b7cd3 66%)"></span>'}]},{t:'S',l:'Shape Fill ▾'},{t:'S',l:'Shape Outline ▾'}]}],1],
+ ['WordArt Styles',[Lb('wa','Quick Styles ▾','doc')],1],
+ ['Accessibility',[Lb('alt','Alt Text','alt')]],
+ ['Arrange',[{t:'C',c:[{t:'S',l:'Bring Forward ▾'},{t:'S',l:'Send Backward ▾'},{t:'S',l:'Selection Pane'}]}]],
+ ['Size',[{t:'C',c:[{t:'S',l:'Height: 7.62 cm'},{t:'S',l:'Width: 12.7 cm'}]}],1]],
+spark:[['Sparkline',[Lb('sed','Edit Data ▾','sd')]],['Type',[Lb('sl','Line','spline'),Lb('sc','Column','scol'),Lb('sw','Win/ Loss','win')]],
+ ['Show',[{t:'C',c:[{t:'K',id:'hp',l:'High Point'},{t:'K',id:'lp',l:'Low Point'},{t:'K',id:'np',l:'Negative Points'}]},{t:'C',c:[{t:'K',id:'fp',l:'First Point'},{t:'K',id:'lsp',l:'Last Point'},{t:'K',id:'mk',l:'Markers'}]}]],
+ ['Style',[{t:'Z'}]],['Group',[{t:'C',c:[{t:'S',l:'Axis ▾'},{t:'S',l:'Group'},{t:'S',l:'Ungroup'}]}]]],
+};
+const BL={};for(const t in RB)RB[t].forEach(([g,its])=>{const w=i=>{if(i.c)i.c.forEach(w);if(i.id)BL[i.id]={tab:t,g,l:(i.tip||i.l||'').replace(/<[^>]+>/g,'').replace(' ▾','').replace('/ ','/')}};its.forEach(w)});
+BL.stylesMore={tab:'cd',g:'Chart Styles',l:'More (gallery arrow)'};
+function item(i,S){
+ const a=i.id?` data-b="${i.id}"`:'',tip=i.tip?` title="${i.tip}"`:'';
+ if(i.t==='L')return `<div class="L"${a}${tip}>${svg(i.ic)}<span>${i.l}</span></div>`;
+ if(i.t==='S')return `<div class="S"${a}${tip} style="${i.w?'min-width:'+i.w+'px;border:1px solid #c6c6c6;margin:1px 0':''}">${i.ic?svg(i.ic):''}${i.l}</div>`;
+ if(i.t==='I')return `<div class="I"${a} title="${i.tip}">${svg(i.ic)}</div>`;
+ if(i.t==='C')return `<div class="col">${i.c.map(x=>item(x,S)).join('')}</div>`;
+ if(i.t==='R')return `<div style="display:flex;gap:1px">${i.c.map(x=>item(x,S)).join('')}</div>`;
+ if(i.t==='G')return `<div class="gridb">${i.c.map(x=>item(x,S)).join('')}</div>`;
+ if(i.t==='K')return `<div class="chk"${a}><i class="${S[i.id]?'y':''}">${S[i.id]?'✓':''}</i>${i.l}</div>`;
+ if(i.t==='Y')return `<div class="gal">${[1,2,3,4,5,6].map(n=>`<div class="th" title="Style ${n}">${th('Style '+n)}</div>`).join('')}<div class="more" data-b="stylesMore"><span>▲</span><span>▼</span><span>▾</span></div></div>`;
+ if(i.t==='Z')return `<div class="gal">${[1,2,3,4,5].map(n=>`<div class="th"><svg viewBox="0 0 32 32"><polyline points="3,22 10,12 16,18 22,8 29,14" fill="none" stroke="${[C1,C2,C3,'#7030a0','#444'][n-1]}" stroke-width="2.5"/></svg></div>`).join('')}<div class="more"><span>▲</span><span>▼</span><span>▾</span></div></div>`;
+ return '';
+}
+function ribbonHTML(tab,S){return (RB[tab]||[]).map(([g,its,launch])=>`<div class="grp" data-g="${g}"><div class="items">${its.map(i=>item(i,S)).join('')}</div><div class="gl">${g}</div>${launch?'<i class="launch"></i>':''}</div>`).join('')}
+/* ---------- menus ---------- */
+const M={
+pie:{gal:1,it:['#2-D Pie','Pie','Pie of Pie','Bar of Pie','#3-D Pie','3-D Pie','#Doughnut','Doughnut','More Pie Charts...']},
+colbar:{gal:1,it:['#2-D Column','Clustered Column','Stacked Column','100% Stacked Column','#3-D Column','3-D Clustered Column','3-D Stacked Column','3-D 100% Stacked Column','3-D Column','#2-D Bar','Clustered Bar','Stacked Bar','100% Stacked Bar','#3-D Bar','3-D Clustered Bar','3-D Stacked Bar','3-D 100% Stacked Bar','More Column Charts...']},
+line:{gal:1,it:['#2-D Line','Line','Stacked Line','100% Stacked Line','Line with Markers','Stacked Line with Markers','100% Stacked Line with Markers','#3-D Line','3-D Line','#2-D Area','Area','Stacked Area','100% Stacked Area','More Line Charts...']},
+combo:{gal:1,it:['#Combo','Clustered Column - Line','Clustered Column - Line on Secondary Axis','Stacked Area - Clustered Column','Create Custom Combo Chart...']},
+ace:{it:['>Axes','>Axis Titles','>Chart Title','>Data Labels','>Data Table','>Error Bars','>Gridlines','>Legend','>Lines','>Trendline','>Up/Down Bars']},
+legend:{it:['None','Right','Top','Left','Bottom','More Legend Options...']},
+axt:{it:['Primary Horizontal','Primary Vertical','More Axis Title Options...']},
+axt2:{it:['Primary Horizontal','Primary Vertical','Secondary Vertical','More Axis Title Options...']},
+dl:{it:['None','Center','Inside End','Inside Base','Outside End','Data Callout','More Data Label Options...']},
+dlpie:{it:['None','Center','Inside End','Outside End','Best Fit','Data Callout','More Data Label Options...']},
+dt:{it:['None','With Legend Keys','No Legend Keys','More Data Table Options...']},
+trend:{it:['None','Linear','Exponential','Linear Forecast','Moving Average','More Trendline Options...']},
+ql:{gal:1,it:[1,2,3,4,5,6,7,8,9,10,11].map(n=>'Layout '+n)},
+styles:{gal:1,w:360,it:[1,2,3,4,5,6,7,8,9,10,11,12,13,14].map(n=>'Style '+n)},
+cc:{gal:1,w:250,it:['#Colorful','Colorful Palette 1','Colorful Palette 2','Colorful Palette 3','Colorful Palette 4','#Monochromatic','Monochromatic Palette 1','Monochromatic Palette 2','Monochromatic Palette 3','Monochromatic Palette 4']},
+rc_cell:{it:['Cut','Copy','Paste Options:','Paste Special...','Smart Lookup','Insert...','Delete...','Clear Contents','Quick Analysis','>Filter','>Sort','New Comment','Format Cells...','Pick From Drop-down List...','Define Name...','Link']},
+rc_chart:{it:['Cut','Copy','Paste Options:','Reset to Match Style','Font...','Change Chart Type...','Save as Template...','Select Data...','Move Chart...','3-D Rotation...','>Group','>Bring to Front','>Send to Back','Assign Macro...','View Alt Text...','Format Chart Area...','PivotChart Options...']}};
+function menuHTML(key,pick){
+ const m=M[key];let h='',tiles=[];const flush=()=>{if(tiles.length){h+=`<div class="tiles">${tiles.join('')}</div>`;tiles=[]}};
+ for(let s of m.it){if(s[0]==='#'){flush();h+=`<div class="sec">${s.slice(1)}</div>`;continue}
+  const sub=s[0]==='>';if(sub)s=s.slice(1);
+  if(m.gal&&!s.endsWith('...')&&key!=='combo'){tiles.push(`<div class="tile${s===pick?' pk':''}" data-i="${s}" title="${s}">${th(s)}</div>`);continue}
+  flush();h+=`<div class="it${sub?' sub':''}${s===pick?' pk':''}" data-i="${s}">${key==='combo'&&!s.endsWith('...')?svg('combo'):''}${s}</div>`}
+ flush();return `<div class="menu" data-k="${key}" style="${m.w?'width:'+m.w+'px':m.gal?'width:220px':''}">${h}</div>`}
+/* ---------- grid geometry ---------- */
+const COLW=[150,86,86,86,86,86,86,86,86,86,86],RH=20,HW=34,HH=20,ROWS=22;
+const LET='ABCDEFGHIJK';
+const colX=c=>HW+COLW.slice(0,c).reduce((a,b)=>a+b,0);
+const parse=ref=>{const m=ref.replace(/\$/g,'').match(/([A-Z]+)(\d+)/);return{c:LET.indexOf(m[1]),r:+m[2]}};
+function rect(range){const [a,b]=range.split(':');const p=parse(a),q=parse(b||a);const c1=Math.min(p.c,q.c),c2=Math.max(p.c,q.c),r1=Math.min(p.r,q.r),r2=Math.max(p.r,q.r);
+ return{x:colX(c1),y:HH+(r1-1)*RH,w:colX(c2+1)-colX(c1),h:(r2-r1+1)*RH,r1,r2,c1,c2}}
+/* ---------- state ---------- */
+let P=0,T=0,K=0,AUTO=false,RUN=0,SC=1,PREV=false;
+const XL=document.getElementById('xl'),$=(s,e=XL)=>e.querySelector(s);
+function base(p){return{chart:PJ[p].has,g:PJ[p].g0,title:PJ[p].t0,pos:PJ[p].has?PJ[p].z:'default',legend:PJ[p].has?'Bottom':(PJ[p].g0==='pie'?'Bottom':'None'),tab:'home',ctx:null,fill:{},fmt:false,yt:'',y2t:'',dl:'',dt:'',tr:'',spark:0,hp:0,lp:0,cs:null,sel:['A1'],nb:'A1'}}
+function eff(st,a,p){
+ if(a.s){st.sel=a.s.split(',');st.ctx=null;st.tab='home'}
+ if(a.f){st.fill[a.cell]=a.f;st.sel=[a.cell];st.ctx=null;st.tab='home'}
+ if(a.fill){const R=rect(a.fill);for(let r=R.r1;r<=R.r2;r++)st.fill[LET[R.c1]+r]=1;st.sel=[a.fill]}
+ if(a.d==='cells')st.fmt=true;
+ if(a.mk){st.chart=1;st.pos='default';st.legend=st.g==='pie'?'Bottom':(p===4?'Bottom':'None')}
+ if(a.g)st.g=a.g;if(a.ct)st.title=a.ct;if(a.ax)st.yt=a.ax;if(a.ax2)st.y2t=a.ax2;
+ if(a.mv)st.pos=a.mv;if(a.sheet)st.cs=a.sheet;if(a.spark)st.spark=1;
+ if(a.m)a.m.forEach(([k,v])=>{if(k==='legend')st.legend=v;if(k.startsWith('dl'))st.dl=v;if(k==='dt')st.dt=v;if(k==='trend')st.tr=v;if(k.startsWith('axt')){if(v==='Primary Vertical'&&!st.yt)st.yt='Axis Title';if(v==='Secondary Vertical'&&!st.y2t)st.y2t='Axis Title'}});
+ if(a.b==='hp')st.hp=1;if(a.b==='lp')st.lp=1;
+ if(a.tab)st.tab=a.tab;
+ if(a.tab==='cd'||a.tab==='fmt'||a.ch||a.ct||a.ax||a.ax2||a.ser||a.mv||a.p||a.rc==='chart'||a.mk||(a.d&&a.d!=='cells'&&a.d!=='spark'))st.ctx='chart';
+ if(a.mk)st.tab='cd';
+ if(a.spark||a.tab==='spark'){st.ctx='spark';if(a.spark)st.tab='spark'}
+ if(a.rc==='cell')st.ctx=null;
+ if(st.ctx===null&&(st.tab==='cd'||st.tab==='fmt'||st.tab==='spark'))st.tab='home';
+}
+function stateAt(p,t,k){const st=base(p);for(let i=0;i<=t;i++){const L=A[p][i];for(let j=0;j<(i<t?L.length:k);j++)eff(st,L[j],p)}return st}
+let ST;
+/* ---------- render ---------- */
+function fmtv(v,p,c,st,ref){
+ if(v===''||v==null)return '';if(typeof v!=='number')return v;
+ if((PJ[p].pct||[]).includes(c))return st.fmt?(v*100).toFixed(1)+'%':(+v.toFixed(6))+'';
+ if(p===8&&c===6)return v.toFixed(1);
+ return Number.isInteger(v)?v.toLocaleString('en-US'):v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function sheetHTML(){
+ const p=P,b=BK[p],st=ST;let h='';
+ if(st.cs){return `<div class="chart cs" style="inset:10px">${chartInner()}</div>`}
+ h+=`<div class="cell hdr" style="left:0;top:0;width:${HW}px;height:${HH}px"></div>`;
+ for(let c=0;c<COLW.length;c++)h+=`<div class="cell hdr" style="left:${colX(c)}px;top:0;width:${COLW[c]}px;height:${HH}px">${LET[c]}</div>`;
+ for(let r=1;r<=ROWS;r++){h+=`<div class="cell hdr" style="left:0;top:${HH+(r-1)*RH}px;width:${HW}px;height:${RH}px">${r}</div>`;
+  for(let c=0;c<COLW.length;c++){let v='',cls='';const ref=LET[c]+r;
+   if(r===1&&c===0){v=b.a1;cls='t1'}
+   if(r===1&&c===7){v='Tasks on this sheet / 本頁題目';cls='t1';}
+   const gi=r-4;if(gi>=0&&gi<b.start.length&&c<b.start[0].length){
+    let sv=b.start[gi][c];const fin=b.grid[gi][c];
+    if(gi===0)cls='th';else{if(st.fill[ref])sv=fin;if(sv===''||sv==null){if(!st.fill[ref])cls=(c===2&&p===0)||(c===5&&p===5)||(c===3&&p===7)||(c>=5&&p===8)?'blue':''}
+     if(typeof sv==='number')cls+=' num';if(String(b.start[gi][0]).startsWith('Total')||String(b.start[gi][0]).startsWith('Grand'))cls+=' tot';
+     if(p===2&&ref==='B8')cls+=' yel';}
+    v=gi===0?sv:fmtv(sv,p,c,st,ref);
+    if(p===8&&c===5&&gi>0&&st.spark){v=spk(b.grid[gi].slice(1,5),st)}
+   }
+   if(v===''&&!cls)continue;
+   h+=`<div class="cell ${cls}" data-c="${ref}" style="left:${colX(c)}px;top:${HH+(r-1)*RH}px;width:${COLW[c]}px;height:${RH}px">${v}</div>`}}
+ // grid lines background
+ h=`<div style="position:absolute;inset:0;background-image:linear-gradient(#e2e2e2 1px,transparent 1px),linear-gradient(90deg,#e2e2e2 1px,transparent 1px);background-size:86px ${RH}px;background-position:${HW+150-1}px ${HH-1}px"></div>`+h;
+ if(st.chart)h+=`<div class="chart" id="chart" style="${chartPos(st.pos)}">${chartInner()}</div>`;
+ h+=`<div id="selL"></div><div id="ov"></div>`;return h}
+function spk(vals,st){const mx=Math.max(...vals),mn=Math.min(...vals),pt=vals.map((v,i)=>[6+i*24,16-12*(v-mn)/((mx-mn)||1)]);
+ return `<svg width="84" height="19" viewBox="0 0 84 19"><polyline points="${pt.map(q=>q.join(',')).join(' ')}" fill="none" stroke="#2b7cd3" stroke-width="1.5"/>${st.hp?`<circle cx="${pt[vals.indexOf(mx)][0]}" cy="${pt[vals.indexOf(mx)][1]}" r="2.6" fill="#21a366"/>`:''}${st.lp?`<circle cx="${pt[vals.indexOf(mn)][0]}" cy="${pt[vals.indexOf(mn)][1]}" r="2.6" fill="#e03c31"/>`:''}</svg>`}
+function chartPos(pos){if(pos==='default')return 'left:300px;top:45px;width:470px;height:270px';
+ const R=rect(pos);const maxB=HH+ROWS*RH-4;let y=R.y,h=R.h;if(y+150>maxB)y=maxB-150;h=Math.min(h,maxB-y);return `left:${R.x}px;top:${y}px;width:${R.w}px;height:${h}px`}
+function glyph(g){
+ const ax=`<line x1="20" y1="100" x2="290" y2="100" stroke="#bbb"/>`;let s='';const cs=[C1,C2,'#a5a5a5',C4,'#5b9bd5','#70ad47'];
+ if(g==='pie')return `<svg class="gl" viewBox="0 0 300 110" preserveAspectRatio="xMidYMid meet"><g transform="translate(150 56)"><circle r="48" fill="${C1}"/><path d="M0 0V-48A48 48 0 0 0 -47.4 -7.5z" fill="${C2}"/><path d="M0 0L-47.4 -7.5A48 48 0 0 0 -47.9 -1.8z" fill="#a5a5a5"/><path d="M0 0L-47.9 -1.8A48 48 0 0 0 -48 -1z" fill="${C4}"/></g></svg>`;
+ if(g==='col'||g==='col3d'){for(let i=0;i<8;i++){const hh=20+((i*37)%70);s+=`<rect x="${30+i*32}" y="${100-hh}" width="20" height="${hh}" fill="${C1}"/>`+(g==='col3d'?`<path d="M${30+i*32} ${100-hh}l6-6h20l-6 6zM${50+i*32} ${100-hh}l6-6v${hh}l-6 6z" fill="#1f5fa6"/>`:'')}}
+ if(g==='colmulti'){for(let i=0;i<4;i++)for(let j=0;j<3;j++){const hh=25+((i*17+j*29)%60);s+=`<rect x="${30+i*66+j*16}" y="${100-hh}" width="14" height="${hh}" fill="${cs[j]}"/>`}}
+ if(g==='col2'){for(let i=0;i<8;i++)for(let j=0;j<2;j++){const hh=20+((i*37)%70)-j*6;s+=`<rect x="${28+i*33+j*12}" y="${100-hh}" width="11" height="${hh}" fill="${cs[j]}"/>`}}
+ if(g==='bar'){for(let i=0;i<4;i++){const w=90+((i*61)%150);s+=`<rect x="70" y="${14+i*22}" width="${w}" height="14" fill="${C1}"/>`}s+=`<line x1="70" y1="8" x2="70" y2="104" stroke="#bbb"/>`;return `<svg class="gl" viewBox="0 0 300 110" preserveAspectRatio="none">${s}</svg>`}
+ if(g==='stack'||g==='stack100'){for(let i=0;i<4;i++){let y=100;for(let j=0;j<4;j++){const hh=g==='stack100'?22:8+((i*13+j*7)%20);y-=hh;s+=`<rect x="${40+i*62}" y="${y}" width="34" height="${hh}" fill="${cs[j]}"/>`}}}
+ if(g==='line'){[[C1,0],[C2,30]].forEach(([c,o])=>{const pts=[...Array(12)].map((_,i)=>[28+i*23,70+o*0.4-48*Math.sin(Math.PI*i/11)+o*0.6]);s+=`<polyline points="${pts.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="2.4"/>`+pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="3" fill="${c}"/>`).join('')+(c===C1?`<polyline class="ser" points="${pts.map(q=>q.join(',')).join(' ')}" fill="none" stroke="transparent" stroke-width="12"/>`:'')});if(ST.tr)s+=`<line x1="28" y1="40" x2="281" y2="36" stroke="${C1}" stroke-dasharray="4 3" stroke-width="1.6"/>`}
+ if(g==='combo'){for(let i=0;i<6;i++){const hh=40+i*8;s+=`<rect x="${34+i*42}" y="${100-hh}" width="26" height="${hh}" fill="${C1}"/>`}s+=`<polyline points="${[0,1,2,3,4,5].map(i=>(47+i*42)+','+(60-i*8)).join(' ')}" fill="none" stroke="${C2}" stroke-width="2.6"/>`}
+ return `<svg class="gl" viewBox="0 0 300 110" preserveAspectRatio="none">${s}${ax}</svg>`}
+function chartInner(){const st=ST,b=BK[P];
+ const names=st.g==='pie'?b.start.slice(1,5).map(r=>r[0]):(st.g==='col'||st.g==='bar'||st.g==='col3d')?[]:b.start[0].slice(1,(st.g==='col2'||st.g==='line')?3:st.g==='combo'?4:st.g==='stack'?5:4);
+ const lg=st.legend==='None'||!names.length?'':`<div class="lg${st.legend==='Right'?' lgR':''}">${names.map((n,i)=>`<span style="--c:${[C1,C2,'#a5a5a5',C4][i]}">${String(n).split(' / ')[0]}</span>`).join('')}</div>`;
+ const top=st.legend==='Top'?lg:'',bot=st.legend==='Bottom'?lg:'',right=st.legend==='Right'?lg:'';
+ return `<div class="ctitle">${st.title}</div>${top}<div class="plot">${st.yt?`<div class="yt">${st.yt}</div>`:''}${glyph(st.g)}${st.y2t?`<div class="y2t">${st.y2t}</div>`:''}${right}</div>${st.dt?'<div class="dtab">Data Table</div>':''}${bot}`}
+function renderSel(){const L=$('#selL');if(!L)return;if(ST.ctx==='chart'||ST.cs){L.innerHTML='';return}
+ L.innerHTML=ST.sel.map((s,i)=>{const R=rect(s);return `<div class="sel" style="left:${R.x}px;top:${R.y}px;width:${R.w}px;height:${R.h}px">${i===ST.sel.length-1?'<i class="handle"></i>':''}</div>`}).join('')}
+function renderTabs(){const st=ST;const all=[...TABS,...(st.ctx?CX[st.ctx]:[])];
+ $('.tabs').innerHTML=`<span class="file">File</span>`+all.map(([k,l])=>`<span data-tab="${k}" class="${k===st.tab?'on':''} ${['cd','fmt','spark'].includes(k)?'cx':''}">${l}</span>`).join('')+`<span class="right"><b>Comments</b><b class="sh">Share ▾</b></span>`;
+ $('.rib').innerHTML=ribbonHTML(st.tab,st)}
+function renderChart(){const c=$('#chart')||$('.chart.cs');if(c){c.innerHTML=chartInner()+(ST.ctx==='chart'?handles():'');c.classList.toggle('on',ST.ctx==='chart')}}
+const handles=()=>['0,0','50%,0','100%,0','0,50%','100%,50%','0,100%','50%,100%','100%,100%'].map(q=>{const[x,y]=q.split(',');return `<i class="hd" style="left:calc(${x.includes('%')?x:x+'px'} - 4px);top:calc(${y.includes('%')?y:y+'px'} - 4px)"></i>`}).join('');
+function renderAll(){
+ const st=ST,b=BK[P];
+ const near=BK.map(x=>x.sheet);const tabs=['00_Student_Guide','01_Task_List',...near];let i0=Math.max(0,P-1);let shown=tabs.slice(i0,i0+8);
+ XL.innerHTML=`<div class="tb"><div class="q">AutoSave ○ Off　💾　↶　↷</div><div class="fn">MOS_Charts_Student.xlsx - Excel</div><div class="srch">🔍 Search</div><div class="win"><span>—</span><span>☐</span><span>✕</span></div></div>
+ <div class="tabs"></div><div class="rib"></div>
+ <div class="fbar"><div class="nbox" id="nb">${st.ctx==='chart'?'Chart 1':st.sel[0].split(':')[0]}</div><span>▾</span><span class="fxic">✕ ✓ fx</span><div class="fx" id="fx"></div></div>
+ <div class="sheet" id="sheet">${sheetHTML()}</div>
+ <div class="stabs"><div class="nav">◀ ▶</div>${shown.map(n=>`<span class="${n===b.sheet&&!st.cs?'on':''}">${n}</span>`).join('')}${st.cs?`<span class="on" data-st="new">${st.cs}</span>`:''}<span class="plus">⊕</span></div>
+ <div class="status"><span>Ready</span><span>♿ Accessibility: Investigate</span><span class="z">▦ ▣ ▤　— ──●── +　100%</span></div>
+ <div class="layer" id="layer"><div class="ring" id="ring" style="opacity:0"></div><div class="tag" id="tag" style="opacity:0"></div>
+ <svg class="cursor" id="cur" viewBox="0 0 22 30"><path d="M2 2l0 22 6-5 4 9 4-2-4-9 8 0z" fill="#fff" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/></svg></div>`;
+ renderTabs();renderSel();renderChart();
+ const fx=$('#fx');const c0=st.sel[0].split(':')[0];if(st.fill[c0]&&st.ctx!=='chart')fx.textContent=st.fill[c0]===1?'':st.fill[c0];
+}
+/* ---------- pointer ---------- */
+function rel(el){const a=el.getBoundingClientRect(),x=XL.getBoundingClientRect();return{x:(a.left-x.left)/SC,y:(a.top-x.top)/SC,w:a.width/SC,h:a.height/SC}}
+let CURPOS={x:600,y:420};
+function point(el,tag,opt={}){
+ const ring=$('#ring'),tg=$('#tag'),cur=$('#cur');if(!el){ring.style.opacity=0;tg.style.opacity=0;return}
+ const R=rel(el),pad=opt.small?5:3;
+ Object.assign(ring.style,{left:R.x-pad+'px',top:R.y-pad+'px',width:R.w+pad*2+'px',height:R.h+pad*2+'px',opacity:1});
+ tg.textContent=tag||'';tg.style.opacity=tag?1:0;
+ let tx=R.x,ty=R.y+R.h+10;if(ty>650)ty=R.y-34;if(tx>1200-tg.offsetWidth-8)tx=1200-tg.offsetWidth-8;Object.assign(tg.style,{left:tx+'px',top:ty+'px'});
+ const cx=R.x+Math.min(R.w*.55,R.w-4),cy=R.y+R.h*.55;cur.style.left=cx+'px';cur.style.top=cy+'px';CURPOS={x:cx,y:cy};
+}
+function clickFx(){const c=$('#cur');if(!c)return;c.classList.remove('click');void c.offsetWidth;c.classList.add('click')}
+/* ---------- overlays ---------- */
+function openMenu(level,key,anchor,pick){
+ const L=$('#layer');L.querySelectorAll('.menu').forEach(m=>{if(+m.dataset.l>=level)m.remove()});
+ const R=rel(anchor);const d=document.createElement('div');d.innerHTML=menuHTML(key,PREV?pick:null);const m=d.firstChild;m.dataset.l=level;L.appendChild(m);
+ let x=level?R.x+R.w-2:R.x,y=level?R.y-4:R.y+R.h+1;if(key.startsWith('rc_')){x=R.x+R.w*.5;y=R.y+R.h*.4}
+ const mw=m.offsetWidth,mh=m.offsetHeight;if(x+mw>1196)x=level?R.x-mw+2:1196-mw;if(y+mh>696)y=Math.max(4,696-mh);
+ m.style.left=x+'px';m.style.top=y+'px';return m}
+const mItem=(key,pick)=>$(`#layer .menu[data-k="${key}"] [data-i="${CSS.escape(pick)}"]`);
+function markPick(key,pick){const e=mItem(key,pick);if(e)e.classList.add('pk')}
+function closeMenus(){$('#layer').querySelectorAll('.menu').forEach(m=>m.remove())}
+const DS={};
+function dlgHTML(k,o,s){
+ const ok=`<div class="foot"><div class="btn def" data-h="ok">OK</div><div class="btn">Cancel</div></div>`,x=t=>`<div class="dt"><span>${t}</span><span>?　✕</span></div>`;
+ const v=(h,ph='')=>`<div class="inp${s[h]?'':''}" data-h="${h}">${s[h]||ph}</div>`;
+ if(k==='cells'){const cats=['General','Number','Currency','Accounting','Date','Time','Percentage','Fraction','Scientific','Text','Special','Custom'];
+  return {w:560,h:`${x('Format Cells')}<div class="db"><div class="tabsd">${['Number','Alignment','Font','Border','Fill','Protection'].map(t=>`<span class="${t==='Number'?'on':''}" ${t==='Number'?'data-h="tab-Number"':''}>${t}</span>`).join('')}</div>
+  <div style="display:flex;gap:14px"><div><div>Category:</div><div class="lst" style="width:130px;height:230px">${cats.map(c=>`<div class="${c===s.cat?'on':''}" data-h="cat-${c}">${c}</div>`).join('')}</div></div>
+  <div style="flex:1"><fieldset style="border:1px solid #ccc;margin:0 0 10px"><legend>Sample</legend>${s.cat==='Percentage'?(77.8082).toFixed(s.dec)+'%':s.cat==='Number'?(83.5).toFixed(s.dec):'0.778082192'}</fieldset>
+  ${s.cat!=='General'?`<div class="row">Decimal places: <div class="inp" data-h="dec" style="width:50px">${s.dec} ▴▾</div></div>`:'<p>General format cells have no specific number format.</p>'}
+  ${s.cat==='Number'?'<div class="row"><span class="cb"></span>Use 1000 Separator (,)</div>':''}</div></div></div>${ok}`}}
+ if(k==='chart'){const cats=['Recent','Templates','Column','Line','Pie','Bar','Area','X Y (Scatter)','Map','Stock','Surface','Radar','Treemap','Sunburst','Histogram','Box & Whisker','Waterfall','Funnel','Combo'];
+  const subs=s.cat==='Combo'?['Clustered Column - Line','Clustered Column - Line on Secondary Axis','Stacked Area - Clustered Column','Custom Combination']:s.cat==='Pie'?['Pie','3-D Pie','Pie of Pie','Bar of Pie','Doughnut']:['Clustered Column','Stacked Column','100% Stacked Column','3-D Clustered Column','3-D Stacked Column','3-D 100% Stacked Column','3-D Column'];
+  const cm=s.cat==='Combo'?`<div style="margin-top:8px">Choose the chart type and axis for your data series:</div><table style="width:100%;border-collapse:collapse;margin-top:4px"><tr style="background:#f2f2f2"><td>Series Name</td><td>Chart Type</td><td>Secondary Axis</td></tr>${o.cmb.map((q,i)=>`<tr><td><i style="display:inline-block;width:9px;height:9px;background:${[C1,C2][i]}"></i> ${q[0]}</td><td><div class="inp" data-h="cmb-${i}" style="width:170px">${(s['t'+i]||'Clustered Column')} ▾</div></td><td><span class="cb${s['sec'+i]?' y':''}" data-h="sec-${i}">${s['sec'+i]?'✓':''}</span></td></tr>`).join('')}</table>`:`<div style="height:150px;border:1px solid #eee;margin-top:8px;display:flex">${glyph(s.sub==='3-D Clustered Column'?'col3d':s.sub.includes('100%')?'stack100':s.sub.includes('Stacked')?'stack':s.cat==='Pie'?'pie':'colmulti')}</div>`;
+  return {w:720,h:`${x(o.title)}<div class="db"><div class="tabsd"><span>Recommended Charts</span><span class="on">All Charts</span></div><div style="display:flex;gap:12px">
+  <div class="lst" style="width:150px;height:${s.cat==='Combo'?300:270}px;border:0">${cats.map(c=>`<div class="${c===s.cat?'on':''}" data-h="cat-${c}">${c}</div>`).join('')}</div>
+  <div style="flex:1"><div class="tiles">${subs.map(n=>`<div class="tile${n===s.sub?' on':''}" data-h="sub-${n}" title="${n}">${th(n==='Custom Combination'?'combo':n)}</div>`).join('')}</div><div style="margin:8px 0 0;font-size:14px">${s.sub}</div>${cm}</div></div></div>${ok}`}}
+ if(k==='seldata')return {w:620,h:`${x('Select Data Source')}<div class="db"><div class="row">Chart <u>d</u>ata range: <div class="inp" data-h="range" style="flex:1">${s.range||o.range0||'=…'}</div>↥</div>
+  <div style="text-align:center;margin:8px"><span class="btn" data-h="switch" style="display:inline-block;width:auto;padding:3px 12px">⇄ S<u>w</u>itch Row/Column</span></div>
+  <div style="display:flex;gap:12px"><div style="flex:1"><b>Legend Entries (<u>S</u>eries)</b><div class="row"><span class="btn" data-h="lAdd">⊞ Add</span><span class="btn" data-h="lEdit">✎ Edit</span><span class="btn">✕ Remove</span></div><div class="lst" style="height:120px">${(s.range?o.ser:['(original)']).map(n=>`<div><span class="cb y">✓</span>${n}</div>`).join('')}</div></div>
+  <div style="flex:1"><b>Horizontal (<u>C</u>ategory) Axis Labels</b><div class="row"><span class="btn" data-h="hEdit">✎ Edit</span></div><div class="lst" style="height:120px">${o.cat.map(n=>`<div><span class="cb y">✓</span>${n}</div>`).join('')}</div></div></div>
+  <div class="row" style="margin-top:8px"><span class="btn" style="width:auto;padding:3px 8px">Hidden and Empty Cells</span></div></div>${ok}`};
+ if(k==='move')return {w:470,h:`${x('Move Chart')}<div class="db"><div>Choose where you want the chart to be placed:</div>
+  <div class="row" style="margin-top:12px"><span data-h="new"><span class="rad${s.new?' y':''}"></span>New <u>s</u>heet:</span><div class="inp" data-h="name" style="flex:1">${s.name||'Chart1'}</div></div>
+  <div class="row"><span><span class="rad${s.new?'':' y'}"></span><u>O</u>bject in:</span><div class="inp" style="flex:1">P04_ChartConvert ▾</div></div></div>${ok}`};
+ if(k==='spark')return {w:430,h:`${x('Create Sparklines')}<div class="db"><div>Choose the data that you want</div><div class="row"><u>D</u>ata Range: <div class="inp" data-h="data" style="flex:1">${s.data||''}</div>↥</div>
+  <div style="margin-top:10px">Choose where you want the sparklines to be placed</div><div class="row"><u>L</u>ocation Range: <div class="inp" data-h="loc" style="flex:1">${s.loc||'$F$5:$F$14'}</div>↥</div></div>${ok}`};
+}
+function openDlg(a){let el=$('#dlg');const o=a.o,s=DS;const {w,h}=dlgHTML(a.d,o,s);
+ if(!el){el=document.createElement('div');el.id='dlg';el.className='dlg';XL.appendChild(el)}
+ el.innerHTML=h;el.style.width=w+'px';el.style.left=(1200-w)/2+'px';el.style.top=Math.max(60,(700-el.offsetHeight)/2)+'px'}
+function dlgInit(a){for(const k in DS)delete DS[k];const o=a.o;
+ if(a.d==='cells')Object.assign(DS,{cat:'General',dec:2});
+ if(a.d==='chart')Object.assign(DS,{cat:o.cat==='Combo'?'Combo':(P===3?'Pie':'Column'),sub:o.cat==='Combo'?'Custom Combination':(P===3?'Pie':'Clustered Column')});
+ if(a.d==='move')Object.assign(DS,{new:0});}
+function dlgVisit(a,h){const o=a.o;
+ if(h.startsWith('cat-'))DS.cat=h.slice(4);if(h.startsWith('sub-'))DS.sub=h.slice(4);if(h==='dec')DS.dec=o.dec;
+ if(h==='range')DS.range=o.range;if(h==='name')DS.name=o.name;if(h==='new')DS.new=1;if(h==='data')DS.data=o.data;if(h==='loc')DS.loc=o.loc;
+ if(h.startsWith('cmb-')){const i=+h[4];DS['t'+i]=o.cmb[i][1]}if(h.startsWith('sec-'))DS['sec'+h[4]]=1;
+ openDlg(a)}
+function paneHTML(a){const s=DS;
+ if(a.p==='alt')return `<h4>Alt Text <span>✕</span></h4><div>How would you describe this object and its context to someone who is blind or low vision?</div><div class="ta" data-h="desc">${s.desc||''}</div><div class="ln"><span class="cb"></span>Mark as decorative</div>`;
+ if(a.p==='labels'){const ck=n=>`<div class="ln" data-h="chk-${n}"><span class="cb${s[n]?' y':''}">${s[n]?'✓':''}</span>${n}</div>`;
+  return `<h4>Format Data Labels <span>✕</span></h4><div style="color:#2b7cd3;font-weight:600">Label Options ▾　Text Options</div><div style="margin:8px 0;letter-spacing:10px">◇ ⬠ ▦ ▥</div><div class="sc">▾ LABEL OPTIONS</div><div style="font-weight:600">Label Contains</div>${['Value From Cells','Series Name','Category Name','Value','Percentage'].map(ck).join('')}${ck('Show Leader Lines')}${ck('Legend key')}<div style="margin-top:8px">Separator <span class="inp" style="display:inline-block;width:80px;border:1px solid #888">, ▾</span></div><div style="font-weight:600;margin-top:10px">Label Position</div>${['Center','Inside End','Outside End','Best Fit'].map(n=>`<div class="ln"><span class="rad${n==='Best Fit'?' y':''}"></span>${n}</div>`).join('')}`}}
+function openPane(a){let el=$('#pane');if(!el){el=document.createElement('div');el.id='pane';el.className='pane';$('#sheet').appendChild(el)}el.innerHTML=paneHTML(a)}
+/* ---------- beats ---------- */
+const cellEl=ref=>{const R=rect(ref);let m=$('#mk_'+ref);if(!m){m=document.createElement('div');m.id='mk_'+ref;m.style.cssText=`position:absolute;left:${R.x}px;top:${R.y}px;width:${R.w}px;height:${R.h}px;pointer-events:none`;$('#ov').appendChild(m)}return m};
+function typeInto(el,text,cb){if(PREV){el.textContent=text;cb&&cb();return 0}let i=0;el.textContent='';el.classList.add('caret');const iv=setInterval(()=>{el.textContent=text.slice(0,++i);cb&&cb(i);if(i>=text.length){clearInterval(iv);setTimeout(()=>el.classList.remove('caret'),500)}},Math.max(25,Math.min(70,900/text.length)));return iv}
+function beatsFor(a){const B=[],st=ST;
+ if(a.s){const parts=a.s.split(','),last=parts[parts.length-1],[c1,c2]=last.split(':');
+  B.push({pre:()=>{st.ctx=null;st.sel=parts.slice(0,-1).concat([c1]);renderSel();$('#nb').textContent=c1},el:()=>cellEl(c1),tag:a.ctrl?'Hold Ctrl · start at '+c1:(c2?'Drag from ':'Select ')+c1});
+  if(c2)B.push({pre:()=>{st.sel=parts;renderSel()},el:()=>cellEl(c2),tag:'Drag to '+c2});}
+ if(a.f){B.push({pre:()=>{st.sel=[a.cell];renderSel();$('#nb').textContent=a.cell},el:()=>cellEl(a.cell),tag:'Click '+a.cell});
+  B.push({pre:()=>{const c=XL.querySelector(`[data-c="${a.cell}"]`)||(()=>{const R=rect(a.cell);const d=document.createElement('div');d.className='cell';d.dataset.c=a.cell;d.style.cssText=`left:${R.x}px;top:${R.y}px;width:${R.w}px;height:${R.h}px`;$('#sheet').appendChild(d);return d})();c.className='cell';c.style.background='#fff';c.style.zIndex=3;c.style.border='2px solid #217346';typeInto($('#fx'),a.f,i=>{c.textContent=a.f.slice(0,i||a.f.length)})},el:()=>$('#fx'),tag:'Type '+a.f+'  →  Enter',ms:1800});}
+ if(a.fill){const [c1,c2]=a.fill.split(':');B.push({pre:()=>{st.sel=[c1];renderSel()},el:()=>$('.handle'),tag:'Fill handle 填滿控點',small:1});
+  B.push({pre:()=>{st.sel=[a.fill];renderSel()},el:()=>cellEl(c2),tag:'Drag to '+c2});}
+ if(a.ch){B.push({el:()=>$('#chart'),tag:'Click the chart border',big:1});B.push({pre:()=>{st.ctx='chart';renderTabs();renderSel();renderChart();$('#nb').textContent='Chart 1'},el:()=>$('[data-tab=cd]'),tag:'Chart Design / Format tabs appear'});}
+ if(a.ser)B.push({el:()=>$('#chart .ser'),tag:'Click the '+a.ser+' line'});
+ if(a.ct){B.push({pre:()=>{st.ctx='chart';renderChart()},el:()=>$('#chart .ctitle')||$('.chart .ctitle'),tag:'Click the chart title'});B.push({pre:()=>typeInto($('.chart .ctitle'),a.ct),el:()=>$('.chart .ctitle'),tag:'Type: '+a.ct,ms:1500});}
+ if(a.ax||a.ax2){const sel=a.ax?'.yt':'.y2t',txt=a.ax||a.ax2;B.push({el:()=>$('.chart '+sel),tag:'Click the '+(a.ax?'left':'right')+' axis title'});B.push({pre:()=>typeInto($('.chart '+sel),txt),el:()=>$('.chart '+sel),tag:'Type: '+txt,ms:1400});}
+ if(a.rc){B.push({el:()=>a.rc==='chart'?$('#chart'):$('#selL .sel'),tag:'Right-click 右鍵',pre:()=>{if(a.rc==='chart'){st.ctx='chart';renderChart();renderTabs()}}});
+  B.push({pre:()=>{openMenu(0,'rc_'+a.rc,a.rc==='chart'?$('#chart'):$('#selL .sel'),a.pick)},el:()=>mItem('rc_'+a.rc,a.pick),tag:a.pick,after:()=>markPick('rc_'+a.rc,a.pick)});}
+ if(a.tab){B.push({el:()=>$(`[data-tab=${a.tab}]`),tag:TN[a.tab]+' tab',after:()=>{st.tab=a.tab;renderTabs()}});
+  const isK=a.b==='hp'||a.b==='lp';
+  B.push({el:()=>$(`[data-b=${a.b}]`),tag:(BL[a.b]||{}).l,after:()=>{if(isK){st[a.b]=1;renderTabs();const s=$('#sheet');s.innerHTML=sheetHTML()}}});
+  (a.m||[]).forEach(([k,v],i)=>B.push({pre:()=>{openMenu(i,k,i?mItem(a.m[i-1][0],a.m[i-1][1]):$(`[data-b=${a.b}]`),v)},el:()=>mItem(k,v),tag:v,after:()=>markPick(k,v)}));}
+ if(a.d){B.push({pre:()=>{dlgInit(a);openDlg(a)},el:()=>$('#dlg .dt'),tag:'Dialog box opens',ms:700});
+  a.h.forEach(h=>B.push({el:()=>$(`#dlg [data-h="${CSS.escape(h)}"]`),tag:h==='ok'?'OK':dTag(a,h),after:()=>{if(h!=='ok')dlgVisit(a,h)}}));}
+ if(a.p){B.push({pre:()=>{for(const k in DS)delete DS[k];if(a.p==='labels')Object.assign(DS,{Value:1,'Show Leader Lines':1});openPane(a)},el:()=>$('#pane h4'),tag:'Pane opens on the right',ms:700});
+  a.h.forEach(h=>B.push({el:()=>$(`#pane [data-h="${h}"]`),tag:h==='desc'?'Type the description':(a.o[h.slice(4)]?'Check ':'Uncheck ')+h.slice(4),after:()=>{if(h==='desc'){DS.desc=a.o.desc;openPane(a);typeInto($('#pane [data-h=desc]'),a.o.desc)}else{DS[h.slice(4)]=a.o[h.slice(4)];openPane(a)}},ms:h==='desc'?1600:900}));}
+ if(a.mv){B.push({pre:()=>{st.ctx='chart';renderChart();const R=rect(a.mv);$('#ov').insertAdjacentHTML('beforeend',`<div class="zone" style="left:${R.x}px;top:${Math.min(R.y,HH+ROWS*RH-154)}px;width:${R.w}px;height:${Math.min(R.h,HH+ROWS*RH-Math.min(R.y,HH+ROWS*RH-154))}px">Zone ${a.mv}</div>`)},el:()=>$('#chart'),tag:'Drag the chart border',big:1});
+  B.push({pre:()=>{st.pos=a.mv;$('#chart').setAttribute('style',chartPos(a.mv))},el:()=>cellEl(a.mv.split(':')[0]),tag:'Top-left corner → '+a.mv.split(':')[0],ms:1100});
+  B.push({el:()=>$('#chart .hd:last-child')||$('#chart'),tag:'Drag corner handle to '+a.mv.split(':')[1],small:1});}
+ if(a.sheet)B.push({pre:()=>{st.cs=a.sheet;closeDlg();renderAll()},el:()=>$('[data-st=new]'),tag:'New tab: '+a.sheet});
+ return B}
+function dTag(a,h){if(h.startsWith('cat-'))return 'Category: '+h.slice(4);if(h.startsWith('sub-'))return h.slice(4);if(h==='dec')return 'Decimal places: '+a.o.dec;if(h==='tab-Number')return 'Number tab';
+ if(h==='range')return 'Select / type the range';if(h==='name')return 'Type: '+a.o.name;if(h==='new')return 'New sheet';if(h==='data')return 'Data Range: '+a.o.data;if(h==='loc')return 'Location Range';
+ if(h.startsWith('cmb-'))return a.o.cmb[+h[4]][0]+' → '+a.o.cmb[+h[4]][1];if(h.startsWith('sec-'))return 'Check Secondary Axis';return h==='ok'?'OK':h}
+function closeDlg(){const d=$('#dlg');if(d)d.remove()}
+const wait=ms=>new Promise(r=>setTimeout(r,PREV?0:ms));
+const frame=()=>new Promise(r=>PREV?setTimeout(r,0):requestAnimationFrame(()=>r()));
+async function play(){
+ const id=++RUN,a=A[P][T][K];ST=stateAt(P,T,K);renderAll();renderSide();
+ if(!PREV){const c=$('#cur');c.style.transition='none';c.style.left=CURPOS.x+'px';c.style.top=CURPOS.y+'px';void c.offsetWidth;c.style.transition=''}
+ await wait(250);
+ for(const b of beatsFor(a)){if(id!==RUN)return;b.pre&&b.pre();await frame();if(id!==RUN)return;const el=b.el&&b.el();point(el,b.tag,b);await wait(650);if(id!==RUN)return;clickFx();b.after&&b.after();await wait((b.ms||900)-300);}
+ if(id!==RUN||(PREV&&q.has('mid')))return;
+ const last=A[P][T].length-1===K;
+ if(a.d||a.tab||a.rc){await wait(400);if(id!==RUN)return;
+  if(a.d){closeDlg();ST=stateAt(P,T,K+1);$('#sheet').innerHTML=sheetHTML();renderSel();renderChart();renderTabs()}
+  if(a.m||a.rc){closeMenus();if(!a.rc){ST=stateAt(P,T,K+1);$('#sheet').innerHTML=sheetHTML();renderSel();renderChart();renderTabs()}}
+  if(a.m||a.d)point(null)}
+ if(a.f||a.fill){ST=stateAt(P,T,K+1);$('#sheet').innerHTML=sheetHTML();renderSel();if(a.f){const fx=$('#fx');fx.textContent=a.f}}
+ markDone();
+ if(AUTO&&!PREV){await wait(1400);if(id!==RUN||!AUTO)return;step(1)}
+}
+function markDone(){const li=document.querySelectorAll('#acts li')[K];if(li)li.classList.add('done')}
+/* ---------- side panel ---------- */
+const S$=s=>document.querySelector(s);const EN=b=>b.a1.replace(/^Project \d+ · /,'');
+function pathOf(a){const out=[];
+ if(a.tab){out.push(TN[a.tab]);const b=BL[a.b];if(b){out.push(b.g);out.push(b.l)}(a.m||[]).forEach(([k,v])=>out.push(v))}
+ else if(a.rc)out.push('Right-click',a.pick);else if(a.d)out.push('Dialog',...a.h.map(h=>dTag(a,h)));else if(a.p)out.push(a.p==='alt'?'Alt Text pane':'Format Data Labels pane');
+ else if(a.f)out.push(a.cell,a.f,'Enter');else if(a.fill)out.push('Fill handle',a.fill);else if(a.s)out.push((a.ctrl?'Ctrl + ':'')+a.s);
+ else if(a.ct)out.push('Chart Title',a.ct);else if(a.ax||a.ax2)out.push('Axis Title',a.ax||a.ax2);else if(a.mv)out.push('Drag',a.mv);else if(a.ch)out.push('Chart border');else if(a.ser)out.push(a.ser);else if(a.sheet)out.push(a.sheet);
+ return out.map(s=>`<kbd>${s}</kbd>`).join('<i>›</i>')}
+function renderSide(){const b=BK[P],t=b.T[T],L=A[P][T];
+ S$('#chips').innerHTML=b.T.map((x,i)=>`<button aria-current="${i===T}" data-t="${i}">${x.h.split(' · ')[0].replace('Task ','T')}</button>`).join('');
+ S$('#tk').textContent=t.h.replace(' / 操作題','').replace(' / 公式題','');S$('#tt').innerHTML=t.h.split(' · ')[1]+` <span class="sub" style="display:inline;font-size:14px">${t.title}</span>`;S$('#ten').textContent=t.en;S$('#tz').textContent=t.zh;
+ S$('#acts').innerHTML=L.map((a,i)=>`<li class="${i===K?'on':i<K?'done':''}" data-k="${i}">${a.x}<span class="sub">${a.z||''}</span></li>`).join('');
+ S$('#nn').textContent=`STEP ${K+1} / ${L.length}　第 ${K+1} 步`;S$('#nx').innerHTML=L[K].x+`<span class="sub">${L[K].z||''}</span>`;S$('#np').innerHTML=pathOf(L[K]);
+ S$('#ck').textContent=t.ck;
+ S$('#bar').innerHTML=L.map((_,i)=>`<i class="${i<K?'d':i===K?'c':''}"></i>`).join('');
+ S$('#prev').disabled=P===0&&T===0&&K===0;S$('#proj').value=P;
+ try{localStorage.setItem('xlchartpos',JSON.stringify([P,T,K]))}catch(e){}}
+function go(p,t,k){P=p;T=t;K=k;S$('#fin').hidden=true;play()}
+function step(d){let p=P,t=T,k=K+d;
+ if(k>=A[p][t].length){t++;k=0;if(t>=A[p].length){showFin();return}}
+ if(k<0){t--;if(t<0){p--;if(p<0)return;t=A[p].length-1}k=A[p][t].length-1}
+ go(p,t,k)}
+function showFin(){AUTO=false;S$('#auto').setAttribute('aria-pressed','false');RUN++;const b=BK[P];
+ S$('#finK').textContent=b.sheet+' · COMPLETE 完成';S$('#finT').textContent=`${b.sheet.slice(0,3)} done: ${EN(b)}`;S$('#finP').innerHTML='Close the guide, check each item in Excel, then mark Y on 01_Task_List.<span class="sub">合上教學，在 Excel 逐項核對，再到 01_Task_List 標 Y。</span>';
+ S$('#finNext').hidden=P===BK.length-1;S$('#fin').hidden=false}
+function recall(){const b=BK[P];const E=REC[P];S$('#rk').textContent=b.sheet+' · RECALL QUIZ 閉卷回想';S$('#rt').innerHTML=E[0]+`<span class="sub">${b.q}</span>`;S$('#rq').innerHTML=E[1]+`<span class="sub">${b.rq}</span>`;S$('#ra').innerHTML=E[2]+`<span class="sub">${b.ra}</span>`;S$('#rz').textContent='';S$('#ra').hidden=true;S$('#rshow').hidden=false;S$('#rdlg').showModal()}
+/* ---------- wiring ---------- */
+S$('#proj').innerHTML=BK.map((b,i)=>`<option value="${i}">${b.sheet.slice(0,3)} · ${EN(b)}（${b.name}）</option>`).join('');
+S$('#proj').onchange=e=>go(+e.target.value,0,0);
+S$('#chips').onclick=e=>{const t=e.target.dataset.t;if(t!=null)go(P,+t,0)};
+S$('#acts').onclick=e=>{const li=e.target.closest('li');if(li)go(P,T,+li.dataset.k)};
+S$('#prev').onclick=()=>step(-1);S$('#next').onclick=()=>step(1);S$('#rep').onclick=()=>play();
+S$('#auto').onclick=()=>{AUTO=!AUTO;S$('#auto').setAttribute('aria-pressed',AUTO);if(AUTO)step(1)};
+S$('#go').onclick=()=>{S$('#start').hidden=true;play()};
+S$('#finNext').onclick=()=>go(P+1,0,0);S$('#finAgain').onclick=()=>go(P,0,0);S$('#finRecall').onclick=recall;S$('#recall').onclick=recall;
+S$('#rshow').onclick=()=>{S$('#ra').hidden=false;S$('#rshow').hidden=true};S$('#rclose').onclick=()=>S$('#rdlg').close();
+addEventListener('keydown',e=>{if(S$('#rdlg').open||e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);else if(e.key==='r'||e.key==='R')play();else if(e.key===' '){e.preventDefault();S$('#auto').click()}});
+function fit(){const w=S$('#box').clientWidth;SC=w/1200;XL.style.transform=`scale(${SC})`}
+addEventListener('resize',fit);fit();
+const q=new URLSearchParams(location.search);
+if(q.has('p')){PREV=true;document.body.classList.add('noanim');S$('#start').hidden=true;P=+q.get('p');T=+(q.get('t')||0);K=+(q.get('k')||0);play()}
+else{try{const s=JSON.parse(localStorage.getItem('xlchartpos'));if(s&&A[s[0]]&&A[s[0]][s[1]]&&A[s[0]][s[1]][s[2]]){P=s[0];T=s[1];K=s[2]}}catch(e){}ST=stateAt(P,T,K);renderAll();renderSide()}
+</script></body></html>
